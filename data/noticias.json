@@ -30,36 +30,6 @@
   "versao_ia": 2
  },
  {
-  "id": "ab8aa0738bbc4374",
-  "titulo": "Univar passa a distribuir ingredientes da Roquette na América do Norte",
-  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdXhUaUpqWTZoTFE1STJvYlhhM2xfdFhVUW1lYXVpdWlPNXExMTkwZjNxa1poRjZPbDdtcGRpNzFqZm1XV3o0aVF3Y2ZuYjROSXFXcWphRVhZZThpMlRyZnB1dHdfT3M1c1l5cXYwbGFiaU5wQU93enNObHZWNWlMSHNCMzFLQ3QtZnZsRU5hLXJQTXFNaXpfRmc2OWd2LVJzNGo1SmpBTTVUNVBrUUJxOTBUQlNtdEJKeFc0Uk5LbjFORm5RbjZiMEl3N1pKdTQ?oc=5",
-  "fonte": "Aditivos & Ingredientes",
-  "data": "2026-11-09T03:00:00+00:00",
-  "trecho": "Univar passa a distribuir ingredientes da Roquette na América do Norte aditivosingredientes.com.br",
-  "tema": "Notícias do setor",
-  "ia": true,
-  "relevancia": 2,
-  "resumo": "A Univar fechou um acordo para realizar a distribuição de portfólio da Roquette na região norte-americana. A parceria comercial amplia o alcance dos insumos oferecidos por ambas as companhias no mercado externo.",
-  "ia_tipo": "insight",
-  "ia_texto": "Movimentos de consolidação e novas parcerias entre grandes distribuidores e fabricantes globais alteram a dinâmica de fornecimento de insumos. Vale observar se esse tipo de arranjo logístico tende a se expandir para a América do Sul.",
-  "versao_ia": 2
- },
- {
-  "id": "2df42bb30db4a6ef",
-  "titulo": "Açúcar, café e milho recuam com venda de fundos",
-  "link": "https://www.agrolink.com.br/noticias/acucar--cafe-e-milho-recuam-com-venda-de-fundos_520709.html",
-  "fonte": "Agrolink",
-  "data": "2026-11-09T05:30:00+00:00",
-  "trecho": "Os preços de açúcar, café e milho recuaram no mercado internacional em uma semana marcada por vendas de fundos e desvalorização do real. Nos sete dias encerrados em 27 de outubro de 2026, o índice S&P GS AG caiu 3,9%, com perdas que superaram os ganhos nos contratos de gado",
-  "tema": "Açúcar",
-  "ia": true,
-  "relevancia": 4,
-  "resumo": "O mercado internacional de açúcar registrou perdas recentes associadas à desvalorização do real frente ao dólar. A desova de posições por parte de fundos de investimento também contribuiu para a retração das cotações.",
-  "ia_tipo": "alerta",
-  "ia_texto": "A oscilação cambial combinada com a atuação de fundos pode gerar volatilidade repentina nos custos de aquisição. Vale acompanhar o comportamento do câmbio para definir o melhor momento de fechamento de contratos.",
-  "versao_ia": 2
- },
- {
   "id": "30aa4dc4ca20f6fa",
   "titulo": "Açúcar fecha em queda de 1,72% na ICE com avanço da produção na Índia",
   "link": "https://www.novacana.com/noticias/acucar-fecha-em-queda-de-1-72-na-ice-com-avanco-da-producao-na-india",
@@ -12912,6 +12882,51 @@
   "resumo": "A oferta vinda da Índia provocou uma queda de 2,5% nas cotações do açúcar bruto na bolsa ICE. O movimento reflete a pressão de novos volumes no mercado internacional.",
   "ia_tipo": "insight",
   "ia_texto": "A variação na bolsa de Nova York pode abrir janelas de oportunidade para fixação de preços de exportação. Vale monitorar o fluxo de oferta asiática para antecipar tendências globais.",
+  "versao_ia": 2
+ },
+ {
+  "id": "815a74f10c3ac18e",
+  "titulo": "Soja e milho editados por CRISPR avançam em testes de campo",
+  "link": "https://www.agrolink.com.br/noticias/soja-e-milho-editados-por-crispr-avancam-em-testes-de-campo_522080.html",
+  "fonte": "Agrolink",
+  "data": "2026-12-09T05:15:00+00:00",
+  "trecho": "Ensaios a céu aberto avaliam alterações no DNA de plantas para ampliar o potencial produtivo e a resistência a doenças. Bayer e Pairwise anunciaram que 34 novas características desenvolvidas pela parceria passaram a integrar o programa de pesquisa da Bayer em culturas como milho, soja, trigo e canola",
+  "tema": "Notícias do setor",
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "Testes de campo com soja e milho editados por CRISPR buscam ampliar o potencial produtivo e a resistência a plantas. A parceria entre Bayer e Pairwise integrou dezenas de novas características ao programa de pesquisa da Bayer.",
+  "ia_tipo": "insight",
+  "ia_texto": "A evolução de biotecnologias pode trazer ingredientes com maior rendimento e resiliência climática no médio prazo. Vale acompanhar como essas inovações impactarão os custos de matéria-prima para a indústria de alimentos.",
+  "versao_ia": 2
+ },
+ {
+  "id": "0326ff27c51cfa90",
+  "titulo": "Soja sobe em Chicago após três sessões de perdas",
+  "link": "https://www.agrolink.com.br/noticias/soja-sobe-em-chicago-apos-tres-sessoes-de-perdas_522079.html",
+  "fonte": "Agrolink",
+  "data": "2026-12-08T21:58:00+00:00",
+  "trecho": "Os preços futuros da soja voltaram a subir na Bolsa de Chicago (CBOT) nesta terça-feira (8), recuperando parte das perdas acumuladas nas três sessões anteriores. Os principais contratos avançaram de 3,75 a 9,75 pontos, enquanto o óleo de soja também registrou valorização e o farelo encerrou em queda.",
+  "tema": "Óleos e gorduras",
+  "ia": true,
+  "relevancia": 5,
+  "resumo": "Os preços futuros da soja subiram na Bolsa de Chicago nesta terça-feira, recuperando parte das perdas anteriores. O óleo de soja também registrou valorização, enquanto o farelo encerrou o dia em queda.",
+  "ia_tipo": "alerta",
+  "ia_texto": "A alta nos preços internacionais da soja e do óleo pressiona os custos de insumos para a indústria alimentícia. É prudente revisar margens e monitorar o ritmo de repasses de preços aos clientes.",
+  "versao_ia": 2
+ },
+ {
+  "id": "b6473a4d0d274099",
+  "titulo": "Dólar fecha em alta e chega a R$ 5,72",
+  "link": "https://www.agrolink.com.br/noticias/dolar-fecha-em-alta-e-chega-a-r--5-72_522073.html",
+  "fonte": "Agrolink",
+  "data": "2026-12-08T21:42:00+00:00",
+  "trecho": "O dólar à vista fechou esta terça-feira em alta de 0,53%. O dólar encerrou o pregão a R$ 5,7245, com alta de 0,53% no dia. Com o resultado, a moeda norte-americana passou a acumular elevação de 4,29% no ano.",
+  "tema": "Trigo e farinhas",
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "O dólar à vista fechou em alta de 0,53% e encerrou o pregão cotado a R$ 5,7245. Com esse resultado, a moeda americana passou a acumular alta no ano.",
+  "ia_tipo": "insight",
+  "ia_texto": "A valorização do dólar encarece ingredientes importados, como trigo e insumos cotados em moeda estrangeira. Vale acompanhar a volatilidade cambial para negociar traques ou ajustes contratuais com fornecedores.",
   "versao_ia": 2
  }
 ]
