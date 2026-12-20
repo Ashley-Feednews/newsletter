@@ -1,50 +1,5 @@
 [
  {
-  "id": "945e963792419dd0",
-  "titulo": "Agro atrai 60% dos brasileiros, mas campo relata distância",
-  "link": "https://www.agrolink.com.br/noticias/agro-atrai-60--dos-brasileiros--mas-campo-relata-distancia_521336.html",
-  "fonte": "Agrolink",
-  "data": "2026-11-19T21:34:00+00:00",
-  "trecho": "O agronegócio tem peso na identidade de brasileiros que não vivem no campo, mas essa aproximação convive com uma compreensão limitada da rotina rural. É o que mostra o estudo As Vozes do Agro, do LAB Humanidades, da AlmapBBDO, em parceria com o Grupo Consumoteca",
-  "tema": null,
-  "ia": true,
-  "relevancia": 1,
-  "resumo": "Um estudo recente mostra que o agronegócio tem forte apelo na identidade dos brasileiros urbanos. No entanto, o levantamento aponta que ainda existe uma distância na compreensão da rotina rural.",
-  "ia_tipo": "contexto",
-  "ia_texto": "O tema aborda a percepção pública geral sobre o campo e não traz impactos diretos para o mercado de ingredientes ou custos industriais.",
-  "versao_ia": 2
- },
- {
-  "id": "474e8fc25c6a17ea",
-  "titulo": "Plantio do arroz chega a 92% no RS, mas área é menor",
-  "link": "https://www.agrolink.com.br/noticias/plantio-do-arroz-chega-a-92--no-rs--mas-area-e-menor_521335.html",
-  "fonte": "Agrolink",
-  "data": "2026-11-19T21:12:00+00:00",
-  "trecho": "A semeadura do arroz irrigado chegou a 92,02% da intenção de área no Rio Grande do Sul, mas a superfície plantada segue abaixo da observada em safras recentes. Segundo publicação de Sérgio Cardoso, analista da cadeia de arroz, com dados do Irga de 19 de novembro, foram semeados 793.026 hectares de uma previsão de 861.779 hectares para 2026/27",
-  "tema": "Arroz",
-  "ia": true,
-  "relevancia": 4,
-  "resumo": "O plantio de arroz no Rio Grande do Sul atingiu 92% da área prevista para a safra. Contudo, a superfície total semeada apresenta redução em comparação com anos anteriores.",
-  "ia_tipo": "insight",
-  "ia_texto": "A retração na área plantada pode indicar uma oferta restrita no futuro, o que vale acompanhar para antecipar eventuais pressões de alta nos preços do arroz e derivados.",
-  "versao_ia": 2
- },
- {
-  "id": "a4cbff80eed1eeb2",
-  "titulo": "Máquinas em solo úmido podem prejudicar o canavial",
-  "link": "https://www.agrolink.com.br/noticias/maquinas-em-solo-umido-podem-prejudicar-o-canavial_521243.html",
-  "fonte": "Agrolink",
-  "data": "2026-11-19T20:20:00+00:00",
-  "trecho": "A colheita mecanizada da cana-de-açúcar durante períodos chuvosos exige cuidados para evitar danos ao solo e ao canavial. O excesso de umidade, associado ao peso das colhedoras, tratores e caminhões, favorece a compactação do solo, que pode dificultar o crescimento das raízes e comprometer a produtividade nas safras seguintes.",
-  "tema": "Açúcar",
-  "ia": true,
-  "relevancia": 3,
-  "resumo": "Especialistas alertam que a colheita mecânica da cana em solos muito úmidos gera compactação. Esse problema pode prejudicar o desenvolvimento das raízes e a produtividade das safras futuras.",
-  "ia_tipo": "alerta",
-  "ia_texto": "Condições climáticas adversas na colheita podem trazer riscos para a produtividade agrícola e merecem atenção para monitorar a oferta futura de açúcar e etanol.",
-  "versao_ia": 2
- },
- {
   "id": "695ca60bc45044d4",
   "titulo": "Paviloche aposta em sorvetes 3D e lança versão inspirada em batata frita",
   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNdkJ1ZVFNcG5YUkdCZXZUYkhnQ2JoUFMtZjZPU3NqajU5NHI2QWFSNUZzS2lYOE4tdmVlMTVsSk4yU2JZbzRCYVlNc0s2OEVtcXNYT2lMT3piemR0UDA2TUtHUUlEUVNGejd5OG9pODJIZkxqNTJpV3hQSkZyN3h2VFNhQmdwNlZkYWR4VDllSVZWNEg2bjlLcUd3NXI3NFBqLWhOeFFYTzg0SUxrSVBJY2FIZ1FEUmZJeVlnd21iRy1uLTF3cUMyUHRnYzEtWlpUbXNWaGdNaWZVZw?oc=5",
@@ -252,21 +207,6 @@
   "resumo": "O Rio Grande do Sul enfrenta lentidão nas vendas de trigo e problemas com a qualidade dos lotes colhidos. A concorrência com o produto argentino também dificulta o escoamento da safra local.",
   "ia_tipo": "alerta",
   "ia_texto": "A dificuldade de venda e a qualidade desigual podem criar oportunidades de compra para lotes específicos, mas exigem rigoroso controle de qualidade na recepção do ingrediente.",
-  "versao_ia": 2
- },
- {
-  "id": "5a00f987b01f88b9",
-  "titulo": "Colheita de trigo na Argentina avança com produtividade acima do esperado, diz bolsa",
-  "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOT290NEZTX2FpbFBPbWxiUTlJYVdITTBvOUxDc1VvVUhxaEtfYVZoemFuSDZNYklwaV9BSzJJTnRqaWVSSHUtSjd0TXRGdklMYWMxNEk2aWNVRVF6OVE3UlNlVXQ3bU9TNklnZDlNQWtwQzZjTHMxVEswb0poVUF5U24xQTEzU2FHSXk3MVNDdjViQ3Ruc09sQ3JlRm0tTXdHUWRCUTdoSnl1dXVpTXFmT0hJT0NmYnVOTUJJOVFfVHF5MHBQUmZmS1FMdHhqTm1QV3BSRXJIX3dTOHhZam5GMdIB5gFBVV95cUxNbEhsczE4YVp1bzhNQWZUXzAxTzRTUUxLY1B5eFBiZmZSdDNzeHBYTlVnV2dId04ybUpuYUV3NkdOellmY1NfSzdTM1JPVElwZTJKT0MzOUxlXzF6dlNFVHNad19WRG1SZzJnM3FwN2dVTTVkZ2FaOVJsMnJ5X3hFbWREdkFDRlIxdGQ3aUJLV3oybmh1djNfZ3VRc0ZVYllZd2pJTlI5VU5DYjRBUUdxSW16VHBCWl9MRkwxNnFRdVgxT05NcS12MlowbmtLRWQ4bEV6M2dHdTJYQng1LUl0VVhtV2U5UQ?oc=5",
-  "fonte": "Notícias Agrícolas",
-  "data": "2026-11-19T20:24:05+00:00",
-  "trecho": "Colheita de trigo na Argentina avança com produtividade acima do esperado, diz bolsa Notícias Agrícolas",
-  "tema": "Trigo e farinhas",
-  "ia": true,
-  "relevancia": 4,
-  "resumo": "A colheita de trigo na Argentina está progredindo com produtividades que superam as expectativas iniciais. A informação foi divulgada por uma bolsa de cereal local.",
-  "ia_tipo": "alerta",
-  "ia_texto": "Produtividades acima do esperado na Argentina podem aumentar a oferta regional do cereal, pressionando as cotações para baixo. É um ponto de atenção para negociações de farinhas e trigo importado.",
   "versao_ia": 2
  },
  {
@@ -6480,21 +6420,6 @@
   "versao_ia": 2
  },
  {
-  "id": "9b8cd187699304c2",
-  "titulo": "Regularizar Imóvel Ocupado na Área de Expansão do Distrito Industrial (AEDI, Distrito II)",
-  "link": "https://www.gov.br/pt-br/servicos/regularizar-imovel-ocupado-na-area-de-expansao-do-distrito-industrial-aedi-distrito-ii-novo",
-  "fonte": "Conab",
-  "data": "2026-11-19T19:41:40+00:00",
-  "trecho": "",
-  "tema": null,
-  "ia": true,
-  "relevancia": 1,
-  "resumo": "A Conab emitiu aviso voltado à regularização de imóvel ocupado na área de expansão do distrito industrial. O processo segue normas específicas de ocupação territorial.",
-  "ia_tipo": "contexto",
-  "ia_texto": "Aviso de cunho estritamente imobiliário e burocrático. Sem relevância para a dinâmica de preços ou oferta de ingredientes.",
-  "versao_ia": 2
- },
- {
   "id": "695334acbdb6fce4",
   "titulo": "Grupo Muffato adquire duas lojas da Rede Tonin no interior paulista",
   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQYkpkMXJyRmREbDhNSGQwNjd1a0QyNUY1RGlTTzk4bkVqbHFrejlHT3NNVnBuLVB5b1FfUFQ2cHFDVkhxUkdMNFhMXzJVZnZ2aVFzTndWX01YVjJBZ01MZ1BiR1YzaUtQZ09VSmZobndiRHZScEJBU1NraGpETzBXd1FBYWtoUFEwaEdkc2hjN1p1TEVnLW5iZVliWTlGX0JSVWdWWQ?oc=5",
@@ -12057,6 +11982,36 @@
   "resumo": "O balanço do Gaepe de Minas Gerais destacou o esforço realizado para garantir o acesso a verbas federais. A iniciativa envolveu a atuação do Tribunal de Contas do Estado.",
   "ia_tipo": "contexto",
   "ia_texto": "O conteúdo aborda gestão pública e controle de contas, sem impacto direto na cadeia de suprimentos de alimentos.",
+  "versao_ia": 2
+ },
+ {
+  "id": "2c29d95d55c4ab8d",
+  "titulo": "PA: Cooperativa inaugura laticínio com capacidade para até 15 mil litros por dia",
+  "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPVi0tS0lJTkhhcHhSZ3IydS0xb3hSd28yUjdXS3ZlZHliSmUzaUV6WHBVT3E1LXh0cWlzcjJTcVNmcHRrLW5Bem9peU41T1ZOR1hpWm5YVktubDFmUnA2dUsxVjFCcFpMUjlsWnkxNmw3Tm5zWHVlRi16RnlWVG9ubllFenIydmd1RHdWM193dnRMYW9NemVmMkdCU2ttbnlFWnhfTi1RN0xualRaaFd5UG9vZ0xTTTdIUzUyUmxIcVpEd05UdHRzazE2elZEYWdFUTFYQ0ZwNHdfRHhDUUlOYzRHUDFxZWlpcXRMV3Z5aEt2NWp6OVZENA?oc=5",
+  "fonte": "MilkPoint",
+  "data": "2026-12-18T10:44:26+00:00",
+  "trecho": "PA: Cooperativa inaugura laticínio com capacidade para até 15 mil litros por dia MilkPoint",
+  "tema": "Lácteos",
+  "ia": true,
+  "relevancia": 3,
+  "resumo": "Uma cooperativa no Pará inaugurou uma nova unidade de laticínio. A capacidade de processamento estimada é de até 15 mil litros de leite por dia.",
+  "ia_tipo": "insight",
+  "ia_texto": "A expansão de capacidade regional na captação de leite pode aumentar a oferta local de derivados e abrir oportunidades para fornecedores de insumos industriais.",
+  "versao_ia": 2
+ },
+ {
+  "id": "727b89c89d382868",
+  "titulo": "FDA não faz objeções a proteína doce de trufa produzida por fermentação da MycoTechnology",
+  "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOb1cxd1I1TnB4QUpQWnJSbEZBZnlhUDhMMGhyTXNZdTc5UWd1RUtwR1E2TEFEYmtGd0d0ZUZKYzZiR25KSnVZQmZKenRPcnY0NG9YaXJ5S3lyVW5pNlFUVlcydHZYdzRLcmlqV1JXRm9hX3RBZ01UN2IzWVFPSHZJNU5Od3pjNzlIaTI0S2psanFMemFFRkFSTlVhSmhscjMxVFk3aGFHRlFmNU5pUWwwbmMtdXItdFdmZVV1VEo1MVhPNGFjT0RvTnZqNXJ2VjJ4alk1MkVjY3k1azFvcUVSLVZZWnFuZw?oc=5",
+  "fonte": "Aditivos & Ingredientes",
+  "data": "2026-12-17T03:00:00+00:00",
+  "trecho": "FDA não faz objeções a proteína doce de trufa produzida por fermentação da MycoTechnology aditivosingredientes.com.br",
+  "tema": "Notícias do setor",
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "O órgão regulador FDA não apresentou objeções ao uso de uma proteína doce de trufa. O ingrediente inovador é obtido por meio de processos de fermentação.",
+  "ia_tipo": "insight",
+  "ia_texto": "A aprovação de novos adoçantes proteicos por fermentação reflete a tendência de substituição de açúcar e aponta para inovações em saudabilidade na indústria de alimentos.",
   "versao_ia": 2
  }
 ]
