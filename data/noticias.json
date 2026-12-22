@@ -12043,5 +12043,50 @@
   "ia_tipo": "contexto",
   "ia_texto": "O crescimento do etanol de milho impacta a dinâmica regional de insumos, podendo influenciar indiretamente a cadeia de óleos e gorduras no estado.",
   "versao_ia": 2
+ },
+ {
+  "id": "1d1e7854dde906db",
+  "titulo": "Setor de sorvetes projeta avanço nas vendas e amplia planos de investimento para 2027",
+  "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNMUVfcTNxcXFjZ3dzdGZXclpULTI4WV8zTjZPTXRDY2sxX0dCYWU2b2IyYlQzVlhBVDZ2dXlaYkc0eUFtS3kyd3FaT0p0d1BfTG1ieEFrN0VtZkVPNjVyX2dOVFl1TTZCek8wTXpJdzEwS2tpeXdUenNzY2l3TDE4b1hxaEZkb1paeUR1U0tkVnRoNFd2ZEdhRXFudlFqa25XdVZOa3VHdGRLTUNfU1lsUllud3Y5ODkyeVR3T1JwOGc5V2JabHlhWWtTZWJBTU15SG1oWnUwOFVFSlZpODVYYUkxa01qR216Szd3M2NNYkY?oc=5",
+  "fonte": "MilkPoint",
+  "data": "2026-12-19T22:58:00+00:00",
+  "trecho": "Setor de sorvetes projeta avanço nas vendas e amplia planos de investimento para 2027 MilkPoint",
+  "tema": "Notícias do setor",
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "O setor de sorvetes projeta um avanço nas vendas para o próximo período. Com isso, os fabricantes estão ampliando seus planos de investimento para 2027.",
+  "ia_tipo": "insight",
+  "ia_texto": "A perspectiva de crescimento na indústria de sorvetes indica um aumento na demanda por ingredientes como açúcar, leite em pó e emulsificantes, sendo uma boa oportunidade para prospectar clientes.",
+  "versao_ia": 2
+ },
+ {
+  "id": "b5f045256b54274b",
+  "titulo": "Café: robusta sobe mais de 1% em Londres",
+  "link": "https://www.agrolink.com.br/noticias/cafe--robusta-sobe-mais-de-1--em-londres_522687.html",
+  "fonte": "Agrolink",
+  "data": "2026-12-21T21:25:00+00:00",
+  "trecho": "Os preços internacionais do café tiveram movimentos distintos nesta segunda-feira (21), com alta de 1,19% para o robusta na Bolsa de Londres e oscilações limitadas para o arábica na Bolsa de Nova York. As condições climáticas no Brasil e o posicionamento dos fundos de investimento seguem no radar dos operadores do mercado.",
+  "tema": null,
+  "ia": true,
+  "relevancia": 1,
+  "resumo": "Os preços internacionais do café registraram movimentos mistos nesta segunda-feira. O robusta subiu em Londres, enquanto o arábica apresentou oscilações limitadas em Nova York.",
+  "ia_tipo": "contexto",
+  "ia_texto": "O café não faz parte do escopo principal de ingredientes monitorados, servindo apenas como panorama geral do mercado de commodities agrícolas.",
+  "versao_ia": 2
+ },
+ {
+  "id": "227056866547f0c4",
+  "titulo": "Agro e crédito lideram cooperativismo em SC",
+  "link": "https://www.agrolink.com.br/noticias/como-foi-o-ano-de-2026-para-o-cooperativismo-do-agro-e-de-credito_522661.html",
+  "fonte": "Agrolink",
+  "data": "2026-12-21T14:02:00+00:00",
+  "trecho": "Cooperativas agropecuárias e de crédito lideraram a expansão do cooperativismo em Santa Catarina em 2026, com crescimento de receitas, participação no crédito a pequenos negócios, investimentos e programas de apoio a produtores",
+  "tema": "Notícias do setor",
+  "ia": true,
+  "relevancia": 3,
+  "resumo": "As cooperativas agropecuárias e de crédito lideraram a expansão econômica em Santa Catarina em 2026. O setor registrou aumento de receitas, investimentos e maior participação no suporte aos produtores.",
+  "ia_tipo": "insight",
+  "ia_texto": "A forte atuação das cooperativas catarinenses pode fortalecer o poder de compra dos produtores locais e facilitar negociações de insumos.",
+  "versao_ia": 2
  }
 ]
