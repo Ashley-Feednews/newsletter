@@ -10267,9 +10267,13 @@
   "data": "2026-12-29T19:05:21+00:00",
   "trecho": "Notícias Agrícolas",
   "tema": "Açúcar",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "Notícias Agrícolas"
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "",
+  "ia_tipo": "insight",
+  "ia_texto": "Como as incertezas da oferta global e da safra brasileira podem impactar a volatilidade dos preços do açúcar no curto prazo?",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  },
  {
   "id": "965d1c20645b5502",
@@ -10279,9 +10283,13 @@
   "data": "2026-12-29T18:46:45+00:00",
   "trecho": "Notícias Agrícolas",
   "tema": "Cacau",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "Notícias Agrícolas"
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "",
+  "ia_tipo": "alerta",
+  "ia_texto": "Quais fatores de mercado na Bahia e no Espírito Santo podem ter influenciado a queda nas cotações do cacau convencional antes da virada do ano?",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  },
  {
   "id": "0af01f3fc964b1dd",
@@ -10456,9 +10464,13 @@
   "data": "2026-12-28T20:34:32+00:00",
   "trecho": "SÉRIE DE PREÇOS DE ARROZ EM CASCA DO CEPEA/IRGA - R$ por saca de 50 kg* T1 58% inteiros IRGA",
   "tema": "Arroz",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "SÉRIE DE PREÇOS DE ARROZ EM CASCA DO CEPEA/IRGA - R$ por saca de 50 kg* T1 58% inteiros IRGA"
+  "ia": true,
+  "relevancia": 5,
+  "resumo": "",
+  "ia_tipo": "insight",
+  "ia_texto": "Como o monitoramento da série de preços do arroz em casca do Cepea e do Irga pode orientar as negociações de compra e venda?",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  },
  {
   "id": "5f3eb52fc606afce",
@@ -10467,10 +10479,13 @@
   "fonte": "IRGA",
   "data": "2026-12-28T14:23:00+00:00",
   "trecho": "El Niño segue ativo no Oceano Pacífico Equatorial IRGA",
-  "tema": "Arroz",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "El Niño segue ativo no Oceano Pacífico Equatorial IRGA"
+  "tema": null,
+  "ia": true,
+  "relevancia": 1,
+  "resumo": "",
+  "ia_tipo": "contexto",
+  "ia_texto": "",
+  "titulo_avaliado": true
  },
  {
   "id": "6d3b4d0732a9a1f0",
@@ -10479,10 +10494,13 @@
   "fonte": "IRGA",
   "data": "2026-12-28T13:48:00+00:00",
   "trecho": "Previsão do tempo de 28/dezembro/2026 a 12/jan/2027 para a Metade Sul do RS IRGA",
-  "tema": "Arroz",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "Previsão do tempo de 28/dezembro/2026 a 12/jan/2027 para a Metade Sul do RS IRGA"
+  "tema": null,
+  "ia": true,
+  "relevancia": 1,
+  "resumo": "",
+  "ia_tipo": "contexto",
+  "ia_texto": "",
+  "titulo_avaliado": true
  },
  {
   "id": "b43b3ae65995e564",
@@ -10492,9 +10510,13 @@
   "data": "2026-12-24T14:00:00+00:00",
   "trecho": "Semeadura do arroz é finalizada no Rio Grande do Sul IRGA",
   "tema": "Arroz",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "Semeadura do arroz é finalizada no Rio Grande do Sul IRGA"
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "",
+  "ia_tipo": "insight",
+  "ia_texto": "A finalização da semeadura de arroz no Rio Grande do Sul traz novas perspectivas para o estabelecimento da safra e o planejamento da oferta.",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  },
  {
   "id": "8ab72dfe09824430",
@@ -10504,9 +10526,13 @@
   "data": "2026-12-26T03:52:05+00:00",
   "trecho": "Infoteca-e: Desempenho agronômico e incidência de brusone em cultivares de trigo de sequeiro em duas épocas de semeadura na safrinha em Planaltina-DF. Infoteca Embrapa",
   "tema": "Trigo e farinhas",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "Infoteca-e: Desempenho agronômico e incidência de brusone em cultivares de trigo de sequeiro em duas épocas de semeadura na safrinha em Planaltina-DF. Infoteca Embrapa"
+  "ia": true,
+  "relevancia": 3,
+  "resumo": "",
+  "ia_tipo": "contexto",
+  "ia_texto": "Qual é a relevância de avaliar o desempenho agronômico e a incidência de brusone em cultivares de trigo de sequeiro para a safrinha?",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  },
  {
   "id": "85946c76b0e77598",
@@ -10515,10 +10541,13 @@
   "fonte": "Embrapa",
   "data": "2026-12-28T13:19:39+00:00",
   "trecho": "Transferência de Tecnologia e Inovação na Embrapa Pesca e Aquicultura. Infoteca Embrapa",
-  "tema": "Notícias do setor",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "Transferência de Tecnologia e Inovação na Embrapa Pesca e Aquicultura. Infoteca Embrapa"
+  "tema": null,
+  "ia": true,
+  "relevancia": 1,
+  "resumo": "",
+  "ia_tipo": "contexto",
+  "ia_texto": "",
+  "titulo_avaliado": true
  },
  {
   "id": "984f948fb114cb6c",
@@ -10528,9 +10557,13 @@
   "data": "2026-12-29T11:02:38+00:00",
   "trecho": "Comportamento da resistência de genótipos de arroz irrigado a duas espécies de Rhizoctonia. Infoteca Embrapa",
   "tema": "Arroz",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "Comportamento da resistência de genótipos de arroz irrigado a duas espécies de Rhizoctonia. Infoteca Embrapa"
+  "ia": true,
+  "relevancia": 3,
+  "resumo": "",
+  "ia_tipo": "contexto",
+  "ia_texto": "Como a resistência de genótipos de arroz irrigado a espécies de Rhizoctonia pode impactar a sanidade das lavouras e a oferta do grão?",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  },
  {
   "id": "1c6793a4f17ff9ce",
@@ -10540,9 +10573,13 @@
   "data": "2026-12-29T11:03:25+00:00",
   "trecho": "GUIA de manejo para cultivares de trigo tropical. Infoteca Embrapa",
   "tema": "Trigo e farinhas",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "GUIA de manejo para cultivares de trigo tropical. Infoteca Embrapa"
+  "ia": true,
+  "relevancia": 3,
+  "resumo": "",
+  "ia_tipo": "contexto",
+  "ia_texto": "De que maneira as orientações do guia de manejo para trigo tropical podem influenciar a produtividade e a oferta futura do cereal?",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  },
  {
   "id": "a7cf8447cc8e1874",
@@ -10552,8 +10589,12 @@
   "data": "2026-12-26T09:03:31+00:00",
   "trecho": "A atuação da International Dairy Federation/Federação Internacional de Leite. alice Embrapa",
   "tema": "Lácteos",
-  "ia": false,
-  "relevancia": 0,
-  "resumo": "A atuação da International Dairy Federation/Federação Internacional de Leite. alice Embrapa"
+  "ia": true,
+  "relevancia": 3,
+  "resumo": "",
+  "ia_tipo": "contexto",
+  "ia_texto": "De que forma a atuação da Federação Internacional de Leite pode repercutir nas tendências e exigências do mercado global de lácteos?",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  }
 ]
