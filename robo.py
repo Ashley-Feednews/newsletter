@@ -750,6 +750,75 @@ MASCOTE_SVG = """<svg class="vaca" viewBox="0 0 240 250" aria-hidden="true">
 
 ROTULOS_IA = {"insight": "Insight de mercado", "alerta": "Atenção", "sugestao": "Sugestão", "contexto": "Para entender"}
 
+# Referências sazonais. Os intervalos incluem os meses das duas pontas.
+FONTES_SAFRA = {
+    "br": ("Conab 2022", "https://www.gov.br/conab/pt-br/acesso-a-informacao/institucional/publicacoes/arquivos-de-paginas/calendariozplantiozezcolheitazjunz2022.pdf/%40%40download/file"),
+    "cana": ("IAC", "https://www.iac.sp.gov.br/publicacoes/publicacoes/iacbt245.pdf#page=10"),
+    "argw": ("USDA · trigo", "https://www.fas.usda.gov/sites/default/files/2024-11/production.pdf#page=4"),
+    "ar": ("USDA · soja", "https://fas.usda.gov/data/gain-report/2026/07/Oilseeds%20and%20Products%20Update_Buenos%20Aires_Argentina_AR2026-0009.pdf#page=2"),
+    "cocoa": ("ICCO", "https://www.icco.org/faq/"),
+    "india": ("MPCB", "https://www.mpcb.gov.in/sites/default/files/public_hearing/remark/2019-11/eia_reporttsl21112019.pdf#page=65"),
+    "pal": ("MPOC", "https://www.mpoc.org.my/wp-content/uploads/2024/01/Malaysian-Palm-Oil-Fact-Sheets-2020.pdf#page=9"),
+    "co": ("Embrapa", "https://www.embrapa.br/en/web/agencia-de-informacao-tecnologica/cultivos/coco/producao/sistema-de-cultivo/colheita"),
+    "uru": ("Presidência do Uruguai", "https://archivo.presidencia.gub.uy/_web/noticias/2006/12/2006121921.htm"),
+}
+
+# Cultura, origem, fonte e fases (nome, mês inicial, mês final).
+SAFRAS = [
+    ("Arroz", "Brasil · RS", "br", [("Plantio", 9, 12), ("Colheita", 2, 5)]),
+    ("Arroz", "Brasil · SC", "br", [("Plantio", 9, 11), ("Colheita", 1, 5)]),
+    ("Arroz", "Uruguai", "uru", [("Plantio", 9, 11), ("Colheita", 2, 4)]),
+    ("Cacau", "Brasil", "cocoa", [("Safra principal", 10, 3), ("Temporão", 6, 9)]),
+    ("Cacau", "Costa do Marfim", "cocoa", [("Safra principal", 10, 3), ("Intermediária", 5, 8)]),
+    ("Cacau", "Gana", "cocoa", [("Safra principal", 9, 3), ("Intermediária", 5, 8)]),
+    ("Cana-de-açúcar", "Brasil · Centro-Sul", "cana", [("Colheita", 4, 11)]),
+    ("Cana-de-açúcar", "Brasil · Norte e Nordeste", "cana", [("Colheita", 9, 4)]),
+    ("Cana-de-açúcar", "Índia", "india", [("Moagem", 10, 4)]),
+    ("Coco", "Brasil", "co", [("Verde aos 6–8 meses · seco aos 11–12 meses", None, None)]),
+    ("Palma", "Malásia", "pal", [("Produção", 1, 12)]),
+    ("Soja", "Brasil · PR", "br", [("Plantio", 9, 1), ("Colheita", 1, 5)]),
+    ("Soja", "Brasil · RS", "br", [("Plantio", 10, 1), ("Colheita", 2, 5)]),
+    ("Soja", "Argentina · 1ª safra", "ar", [("Plantio", 10, 12), ("Colheita", 4, 5)]),
+    ("Soja", "Argentina · 2ª safra", "ar", [("Plantio", 12, 1), ("Colheita", 5, 7)]),
+    ("Trigo", "Brasil · PR", "br", [("Plantio", 4, 7), ("Colheita", 8, 11)]),
+    ("Trigo", "Brasil · RS", "br", [("Plantio", 5, 7), ("Colheita", 10, 12)]),
+    ("Trigo", "Argentina", "argw", [("Plantio", 5, 7), ("Colheita", 11, 1)]),
+]
+
+
+def calendario_safras(mes):
+    meses = ["Ano inteiro", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+             "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"]
+    opcoes = "".join(f'<option value="{i}"{" selected" if i == mes else ""}>{nome}</option>'
+                     for i, nome in enumerate(meses))
+    culturas = "".join(f'<option>{html.escape(c)}</option>' for c in sorted({s[0] for s in SAFRAS}))
+    linhas = []
+    for cultura, local, ref, fases in SAFRAS:
+        fonte, url = FONTES_SAFRA[ref]
+        partes = []
+        for fase, inicio, fim in fases:
+            if inicio is None:
+                partes.append(f'<span>{fase}</span>')
+                continue
+            ativos = [str(i) for i in range(1, 13) if (i - inicio) % 12 <= (fim - inicio) % 12]
+            periodo = ("ano todo" if len(ativos) == 12 else
+                       f"{meses[inicio][:3].lower()}–{meses[fim][:3].lower()}")
+            partes.append(f'<span data-meses="{" ".join(ativos)}">{fase} <b>{periodo}</b></span>')
+        linhas.append(f'<li data-cultura="{cultura}"><div><strong>{cultura}</strong> · {local}'
+                      f' <a href="{html.escape(url)}" target="_blank" rel="noopener">{fonte} ↗</a></div>'
+                      f'<div class="fases">{"".join(partes)}</div></li>')
+    return f"""<details id="safras">
+<summary>Calendário de safras <small>Brasil e mundo</small></summary>
+<div class="escolhas">
+<label>Mês<select id="mes-safra">{opcoes}</select></label>
+<label>Cultura<select id="cultura-safra"><option value="">Todas</option>{culturas}</select></label>
+</div>
+<p>Janelas típicas, sujeitas ao clima e à região. Para o coco, vale a idade do fruto.</p>
+<ul>{"".join(linhas)}</ul>
+<p id="sem-safra" role="status" hidden>Sem fase indicada neste mês. Selecione “Ano inteiro” para ver os períodos.</p>
+</details>"""
+
+
 MODELO_PAGINA = """<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -899,6 +968,23 @@ footer ul { padding-left: 18px; }
   .item h3 { font-size: 18px; }
   .rodape-item .fonte { flex-basis: 100%; }
 }
+#safras { margin-top: 12px; border: 1px solid var(--linha); border-radius: 14px;
+  background: var(--papel); padding: 0 14px; font-size: 15px; }
+#safras summary { cursor: pointer; padding: 11px 0; font-weight: 700; }
+#safras small { color: var(--apagado); font-weight: 400; margin-left: 6px; }
+#safras .escolhas { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; }
+#safras label { min-width: 0; font-size: 13px; font-weight: 700; }
+#safras select { display: block; width: 100%; font: inherit; font-size: 16px; font-weight: 400;
+  color: var(--tinta); background: var(--fundo); border: 1px solid var(--linha);
+  padding: 8px 4px; border-radius: 8px; min-height: 44px; }
+#safras p, #safras a { font-size: 13px; color: var(--apagado); }
+#safras a { display: inline-block; margin-left: 4px; color: var(--foco); }
+#safras ul { list-style: none; padding: 0; margin: 0; }
+#safras li { border-top: 1px solid var(--linha); padding: 10px 0; }
+#safras .fases { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+#safras .fases span { background: var(--fundo); padding: 3px 8px; border-radius: 7px; font-size: 14px; }
+#safras .fases b { color: var(--zap); }
+@media (max-width: 390px) { #safras .escolhas { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -943,6 +1029,7 @@ footer ul { padding-left: 18px; }
   </nav>
 </div>
 <p class="legenda miolo">Os números mostram quantas notícias chegaram nas últimas 24 horas.</p>
+<div class="miolo">__SAFRAS__</div>
 <main class="miolo">
 __DIAS__
 <div class="vazio" id="vazio" hidden>
@@ -956,6 +1043,26 @@ __DIAS__
   __STATUS_IA__
 </footer>
 <script>
+// Calendário independente da busca e dos filtros de notícias.
+(function () {
+  const mes = document.getElementById("mes-safra");
+  const cultura = document.getElementById("cultura-safra");
+  function filtrarSafras() {
+    let total = 0;
+    document.querySelectorAll("#safras li").forEach(function (linha) {
+      linha.querySelectorAll("[data-meses]").forEach(function (fase) {
+        fase.hidden = mes.value !== "0" && !fase.dataset.meses.split(" ").includes(mes.value);
+      });
+      linha.hidden = (cultura.value && cultura.value !== linha.dataset.cultura)
+                     || !linha.querySelector(".fases span:not([hidden])");
+      if (!linha.hidden) total++;
+    });
+    document.getElementById("sem-safra").hidden = total > 0;
+  }
+  mes.addEventListener("change", filtrarSafras);
+  cultura.addEventListener("change", filtrarSafras);
+  filtrarSafras();
+})();
 // ----- app instalável -----
 (function () {
   if ("serviceWorker" in navigator) {
@@ -1143,6 +1250,7 @@ def montar_pagina(noticias, temas, status):
               .replace("__ATUALIZADO__", atualizado)
               .replace("__TOTAL24__", str(qtd24()))
               .replace("__CHIPS__", chips)
+              .replace("__SAFRAS__", calendario_safras(agora_local.month))
               .replace("__DIAS__", blocos)
               .replace("__STATUS__", linhas_status)
               .replace("__STATUS_IA__", status_ia_html()))
