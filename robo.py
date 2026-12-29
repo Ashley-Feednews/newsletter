@@ -841,7 +841,9 @@ LINKS_EST = {
     "Grain": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/12/Grain.pdf",
     "Oilseeds": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/12/Oilseeds.pdf",
     "Sugar": "https://apps.fas.usda.gov/psdonline/circulars/2026/11/sugar.pdf",
-    "ICCO": "https://www.icco.org/august-2026-quarterly-bulletin-of-cocoa-statistics/",
+    "ICCO24": "https://www.icco.org/wp-content/uploads/Supply-Demand_QBCS-L-No.-4.pdf",
+    "ICCO25": "https://www.icco.org/november-2025-quarterly-bulletin-of-cocoa-statistics/",
+    "ICCO26": "https://www.comunicaffe.com/global-cocoa-surplus-2025-26-icco-estimates/",
 }
 BASE_EST = {
     "Trigo": {
@@ -970,8 +972,16 @@ def atualizar_estoques():
     return cache
 
 
+# Percentuais publicados de estoque/moagem, de 2020/21 a 2025/26.
+# ICCO nov/24 (3 safras), nov/25 (1) e nov/26 (2, via Comunicaffè).
+CACAU_MUNDO = (41.6, 36.9, 35.2, 26.5, 26.1, 37.0)
+
+
 def sinal_estoque(serie):
-    razoes = [100 * estoque / uso for estoque, uso in serie]
+    return sinal_por_razoes([100 * estoque / uso for estoque, uso in serie])
+
+
+def sinal_por_razoes(razoes):
     media = sum(razoes[:-1]) / 5
     desvio = 100 * (razoes[-1] / media - 1)
     sinal = "Alta" if desvio < -15 - 1e-9 else "Baixa" if desvio > 15 + 1e-9 else "Neutra"
@@ -985,7 +995,24 @@ def painel_estoques(cache):
         celulas, detalhes, sinais, anos = [], [], [], []
         for local in ("BR", "Mundo"):
             item = cache.get(nome + "/" + local)
-            if item:
+            if nome == "Cacau":
+                if local == "BR":
+                    celulas.append('<span class="sem-dado">—</span>')
+                    continue
+                ano = 2025
+                fonte = "ICCO26"
+                data = datetime(2026, 11, 30).date()
+                sinal, atual, media, delta = sinal_por_razoes(CACAU_MUNDO)
+                info = f"Estoque/moagem {atual:.1f}% · média {media:.2f}% · desvio {delta:+.2f}%".replace(".", ",")
+                aviso = " · referência antiga" if (hoje - data).days > 95 else ""
+                detalhes.append(f'<p><b>Mundo · 2025/26</b> · {info}<br>'
+                    f'Estoque final de 1.766 mil t e moagem de 4.778 mil t. '
+                    f'<a href="{LINKS_EST["ICCO26"]}" target="_blank" rel="noopener">ICCO via Comunicaffè · nov/26</a>{aviso}</p>'
+                    f'<p>Histórico de 2020/21 a 2024/25 com percentuais publicados pela ICCO em '
+                    f'<a href="{LINKS_EST["ICCO24"]}" target="_blank" rel="noopener">nov/24</a>, '
+                    f'<a href="{LINKS_EST["ICCO25"]}" target="_blank" rel="noopener">nov/25</a> e nov/26. '
+                    'Atualização manual. Brasil sem série comparável.</p>')
+            elif item:
                 ano, serie, fonte = item["ano"], item["serie"], "PSD"
                 data = datetime.fromisoformat(item["data"]).date()
                 ref = "consulta " + data.strftime("%d/%m/%Y")
@@ -995,16 +1022,21 @@ def painel_estoques(cache):
                 data = datetime(2026, 11 if fonte == "Sugar" else 12, 1).date()
                 ref = "boletim " + data.strftime("%m/%Y")
             else:
-                celulas.append("<span>—</span>")
+                celulas.append('<span class="sem-dado">—</span>')
                 continue
             periodo = str(ano) if fonte == "Conab" and nome == "Trigo" else f"{ano}/{(ano+1)%100:02d}"
-            sinal, atual, media, delta = sinal_estoque(serie)
+            if nome != "Cacau":
+                sinal, atual, media, delta = sinal_estoque(serie)
             vencido = (hoje - data).days > (215 if nome == "Açúcar" else 95)
             if not vencido:
                 sinais.append(sinal)
                 anos.append(ano)
+                ultimo_local = local
             classe = {"Alta": "Baixo", "Neutra": "Normal", "Baixa": "Alto"}[sinal]
-            celulas.append(f'<span>{"—" if vencido else classe}</span>')
+            cor = "sem-dado" if vencido else sinal.lower()
+            celulas.append(f'<span class="{cor}">{"—" if vencido else classe}</span>')
+            if nome == "Cacau":
+                continue
             estoque, uso = serie[-1]
             info = f"{estoque:,.1f} / {uso:,.1f} mil t · {atual:.1f}% · média {media:.1f}% · desvio {delta:+.1f}%"
             info = info.translate(str.maketrans(".,", ",."))
@@ -1016,17 +1048,15 @@ def painel_estoques(cache):
             pressao = "—"
             detalhes.append("<p>Safras diferentes. Sem sinal conjunto.</p>")
         if len(sinais) == 1:
-            pressao += " · BR" if celulas[0] != "<span>—</span>" else " · global"
-        if nome == "Cacau":
-            detalhes.append(f'<p>Sem série comparável de estoque e moagem para seis safras. <a href="{LINKS_EST["ICCO"]}" target="_blank" rel="noopener">ICCO</a></p>')
-        cor = {"Alta": "alta", "Baixa": "baixa", "Neutra": "neutra"}.get(pressao.split(" ")[0], "")
+            pressao += " · BR" if ultimo_local == "BR" else " · global"
+        cor = pressao.split(" ")[0].lower() if pressao != "—" else "sem-dado"
         linhas.append(f'<details><summary><strong>{nome}</strong>{"".join(celulas)}<b class="{cor}">{pressao}</b></summary>{"".join(detalhes)}</details>')
     return """<details id="estoques">
 <summary>Pressão de mercado por estoques</summary>
-<p>Toque no ingrediente para ver o estoque final, o consumo e a fonte. As safras recentes incluem estimativas.</p>
+<p>Toque no ingrediente para ver os dados e a fonte. As safras recentes incluem estimativas.</p>
 <div class="colunas"><span>Ingrediente</span><span>Brasil</span><span>Mundo</span><span>Pressão</span></div>
 """ + "".join(linhas) + """
-<p>Estoque final ÷ consumo interno, comparado à média das cinco safras anteriores de cada mercado. Mais de 15% abaixo indica pressão de alta. Mais de 15% acima indica baixa. Nos demais casos, neutra.</p>
+<p>Estoque final ÷ consumo interno (moagem para cacau), comparado à média das cinco safras anteriores de cada mercado. Mais de 15% abaixo indica pressão de alta. Mais de 15% acima indica baixa. Nos demais casos, neutra.</p>
 <p>Mista indica sinais diferentes. Traço indica série ausente, antiga ou incompatível. O sinal descreve a disponibilidade relativa, sem prever preços.</p>
 <p>Referências nacionais e globais podem usar calendários e bases diferentes, como arroz em casca e beneficiado. Os volumes nacionais não são somados ao total mundial. O total global do PSD pode ser agregado por país.</p>
 <p>Na base dos boletins, 2021/22 mundial usa as edições de abril de 2026 para grãos e óleos e de maio para açúcar. <a href="https://fas.usda.gov/psdonline" target="_blank" rel="noopener">Arquivo USDA</a></p>
@@ -1221,10 +1251,19 @@ footer ul { padding-left: 18px; }
 #estoques .colunas { color: var(--apagado); font-size: 13px; margin-bottom: 6px; }
 #estoques details:last-of-type { margin-bottom: 10px; }
 #estoques details[open] strong { color: var(--foco); }
-#estoques .alta, #estoques .baixa, #estoques .neutra { padding: 3px 2px; border-radius: 8px; }
-#estoques .alta { color: #922626; background: #ffe5e5; }
-#estoques .baixa { color: #155a32; background: #daf5df; }
-#estoques .neutra { color: #705005; background: #fff2be; }
+#estoques .alta { --ponto: #c32f3c; }
+#estoques .baixa { --ponto: #17844c; }
+#estoques .neutra { --ponto: #d9a000; }
+#estoques .mista { --ponto: #eb7416; }
+#estoques .sem-dado { --ponto: #899390; }
+#estoques details summary > :is(span,b)::before {
+  content: ""; display: inline-block; width: .54em; height: .54em;
+  margin-right: .28em; vertical-align: .08em; border-radius: 50%; background: var(--ponto);
+}
+#estoques b.alta, #estoques b.baixa, #estoques b.neutra { padding: 3px 2px; border-radius: 8px; }
+#estoques b.alta { color: #922626; background: #ffe5e5; }
+#estoques b.baixa { color: #155a32; background: #daf5df; }
+#estoques b.neutra { color: #705005; background: #fff2be; }
 @media (max-width: 440px) {
   #estoques { padding: 0 10px; }
   #estoques details summary, #estoques .colunas { font-size: 13px; gap: 2px; overflow-wrap: anywhere; }
