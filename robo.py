@@ -830,6 +830,217 @@ def calendario_safras(mes):
 </details>"""
 
 
+# Pressão por estoques. Pares anuais em mil toneladas, estoque final / consumo.
+# Base de contingência 2021–2026. Para 2021/22 mundial, boletins anteriores
+# (Grain abril/26, Oilseeds pré-maio/26 e Sugar maio/26). Nunca misturar
+# denominadores de duas séries no cálculo de um mesmo sinal.
+PSD_ZIP = "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
+LINKS_EST = {
+    "PSD": "https://fas.usda.gov/psdonline",
+    "Conab": "https://www.gov.br/conab/pt-br/atuacao/informacoes-agropecuarias/safras/safra-de-graos/boletim-da-safra-de-graos/3o-levantamento-safra-2026-27/e-book_boletim-de-safras-3o-levantamento_2026.pdf",
+    "Grain": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/12/Grain.pdf",
+    "Oilseeds": "https://apps.fas.usda.gov/PSDOnline/Circulars/2026/12/Oilseeds.pdf",
+    "Sugar": "https://apps.fas.usda.gov/psdonline/circulars/2026/11/sugar.pdf",
+    "ICCO": "https://www.icco.org/august-2026-quarterly-bulletin-of-cocoa-statistics/",
+}
+BASE_EST = {
+    "Trigo": {
+        "BR": ("Conab", [(939,11849.8),(1459.6,11894.1),(521.7,11943.6),(1470,11890.6),(955.5,12700),(374,13200)]),
+        "Mundo": ("Grain", [(275273,790820),(274062,791184),(269859,795795),(260886,807973),(282850,821840),(282943,829065)])},
+    "Arroz": {
+        "BR": ("Conab", [(846.6,10506.4),(407.9,10324.1),(496.8,10547.4),(2188.4,10500),(1811.2,10800),(1115.6,10800)]),
+        "Mundo": ("Grain", [(184878,518664),(181616,520981),(180520,524713),(191770,530864),(204215,534427),(196922,538632)])},
+    "Soja": {
+        "BR": ("Oilseeds", [(5625,54177),(7971,57965),(4866,59611),(7356,62798),(7656,67300),(7256,69500)]),
+        "Mundo": ("Oilseeds", [(93670,366090),(101750,366880),(115020,383910),(126060,412120),(125110,433630),(124060,442690)])},
+    "Óleo de soja": {
+        "BR": ("Oilseeds", [(383,7700),(604,8300),(477,10200),(736,10410),(532,10900),(692,11400)]),
+        "Mundo": ("Oilseeds", [(5322,59841),(5877,59394),(5694,62924),(6492,68238),(6466,72344),(6507,73858)])},
+    "Açúcar": {"Mundo": ("Sugar", [(47076,174365),(45721,176456),(44391,177865),(42208,175107),(45042,176446),(39789,176436)])},
+    "Óleo de palma": {"Mundo": ("Oilseeds", [(16793,69256),(17010,73861),(15904,75119),(14941,76243),(15178,77076),(13684,78071)])},
+    "Cacau": {},
+}
+
+
+def extrair_psd(conteudo, ano):
+    import csv
+    import io
+    import zipfile
+    from collections import defaultdict
+
+    produtos = {"wheat": "Trigo", "rice, milled": "Arroz", "oilseed, soybean": "Soja",
+                "oil, soybean": "Óleo de soja", "sugar, centrifugal": "Açúcar", "oil, palm": "Óleo de palma"}
+    dados = defaultdict(dict)
+    with zipfile.ZipFile(io.BytesIO(conteudo)) as z:
+        arquivos = [m for m in z.infolist() if m.filename.lower().endswith(".csv")]
+        if len(arquivos) != 1 or arquivos[0].file_size > 450_000_000:
+            raise ValueError("Arquivo PSD inesperado")
+        with io.TextIOWrapper(z.open(arquivos[0]), encoding="utf-8-sig", errors="replace") as f:
+            linhas = csv.reader(f)
+            campos = [x.strip().lower().replace(" ", "_") for x in next(linhas)]
+            p, y, a, u, pais, v = [campos.index(x) for x in ("commodity_description", "market_year",
+                "attribute_description", "unit_description", "country_name", "value")]
+            for linha in linhas:
+                if not linha:
+                    continue
+                nome = produtos.get(linha[p].strip().lower())
+                if not nome or not ano - 7 <= int(linha[y]) <= ano + 1:
+                    continue
+                campo = linha[a].strip().lower()
+                if campo not in ("ending stocks", "domestic consumption", "human dom. consumption"):
+                    continue
+                if linha[u].strip().upper().strip("()").replace(",", "").replace(" ", "") != "1000MT":
+                    continue
+                grupo = dados[nome, int(linha[y]), campo]
+                regiao = linha[pais].strip()
+                if not regiao or regiao in grupo:
+                    raise ValueError("Região ausente ou repetida")
+                grupo[regiao] = float(linha[v].replace(",", ""))
+
+    saida = {}
+    for nome in produtos.values():
+        anos = [y for prod, y, campo in dados if prod == nome and campo == "ending stocks"]
+        if not anos or max(anos) < max(2026, ano - 1):
+            continue
+        fim = max(anos)
+        for local in ("BR", "Mundo"):
+            serie = []
+            consumo = "domestic consumption"
+            if nome == "Açúcar" and not dados[nome, fim, consumo]:
+                consumo = "human dom. consumption"
+            for y in range(fim - 5, fim + 1):
+                par = []
+                for campo in ("ending stocks", consumo):
+                    valores = dados[nome, y, campo]
+                    if local == "BR":
+                        par.append(valores.get("Brazil"))
+                    elif "World" in valores:
+                        par.append(valores["World"])
+                    elif len(valores) >= 20 and not any("total" in k.lower() for k in valores):
+                        par.append(sum(valores.values()))
+                if len(par) != 2 or not all(x is not None and 0 < x < 2_000_000 for x in par):
+                    break
+                serie.append(par)
+            if len(serie) == 6:
+                if local == "Mundo" and 2026 in range(fim - 5, fim + 1):
+                    # Barrar totais parciais ou dupla contagem de agregados.
+                    esperado = BASE_EST[nome]["Mundo"][1][-1]
+                    observado = serie[2026 - fim + 5]
+                    if any(abs(x / y - 1) > margem for x, y, margem in
+                           zip(observado, esperado, (0.40, 0.15))):
+                        continue
+                saida[nome + "/" + local] = [fim, serie]
+    if not saida:
+        raise ValueError("Sem séries comparáveis")
+    return saida
+
+
+def atualizar_estoques():
+    caminho = DADOS / "estoques.json"
+    hoje = AGORA.astimezone(FUSO).date()
+    cache = {}
+    try:
+        cache = ler_json(caminho, {})
+        if not isinstance(cache, dict):
+            cache = {}
+        if cache.get("consulta") == hoje.isoformat():
+            return cache
+        # Uma consulta diária, sem chave, com validade por série.
+        with requests.get(PSD_ZIP, timeout=(6, 25), stream=True) as resposta:
+            resposta.raise_for_status()
+            corpo = bytearray()
+            for bloco in resposta.iter_content(65536):
+                corpo.extend(bloco)
+                if len(corpo) > 32_000_000:
+                    raise ValueError("Download grande demais")
+        novas = extrair_psd(corpo, hoje.year)
+        for chave, (ano, serie) in novas.items():
+            if ano >= cache.get(chave, {}).get("ano", 2026):
+                cache[chave] = dict(ano=ano, serie=serie, data=hoje.isoformat())
+        print(f"USDA PSD: {len(novas)} séries completas")
+    except Exception as erro:
+        print(f"::warning::Estoques: mantendo última base disponível ({type(erro).__name__})")
+        if not isinstance(cache, dict):
+            cache = {}
+    cache["consulta"] = hoje.isoformat()
+    try:
+        salvar_json(caminho, cache)
+    except OSError:
+        print("::warning::Não foi possível salvar o cache de estoques")
+    return cache
+
+
+def sinal_estoque(serie):
+    razoes = [100 * estoque / uso for estoque, uso in serie]
+    media = sum(razoes[:-1]) / 5
+    desvio = 100 * (razoes[-1] / media - 1)
+    sinal = "Alta" if desvio < -15 - 1e-9 else "Baixa" if desvio > 15 + 1e-9 else "Neutra"
+    return sinal, razoes[-1], media, desvio
+
+
+def painel_estoques(cache):
+    linhas = []
+    hoje = AGORA.astimezone(FUSO).date()
+    for nome, base in BASE_EST.items():
+        celulas, detalhes, sinais, anos = [], [], [], []
+        for local in ("BR", "Mundo"):
+            item = cache.get(nome + "/" + local)
+            if item:
+                ano, serie, fonte = item["ano"], item["serie"], "PSD"
+                data = datetime.fromisoformat(item["data"]).date()
+                ref = "consulta " + data.strftime("%d/%m/%Y")
+            elif local in base:
+                fonte, serie = base[local]
+                ano = 2026
+                data = datetime(2026, 11 if fonte == "Sugar" else 12, 1).date()
+                ref = "boletim " + data.strftime("%m/%Y")
+            else:
+                celulas.append("<span>—</span>")
+                continue
+            periodo = str(ano) if fonte == "Conab" and nome == "Trigo" else f"{ano}/{(ano+1)%100:02d}"
+            sinal, atual, media, delta = sinal_estoque(serie)
+            vencido = (hoje - data).days > (215 if nome == "Açúcar" else 95)
+            if not vencido:
+                sinais.append(sinal)
+                anos.append(ano)
+            classe = {"Alta": "Baixo", "Neutra": "Normal", "Baixa": "Alto"}[sinal]
+            celulas.append(f'<span>{"—" if vencido else classe}</span>')
+            estoque, uso = serie[-1]
+            info = f"{estoque:,.1f} / {uso:,.1f} mil t · {atual:.1f}% · média {media:.1f}% · desvio {delta:+.1f}%"
+            info = info.translate(str.maketrans(".,", ",."))
+            aviso = " · referência antiga" if vencido else ""
+            detalhes.append(f'<p><b>{local} · {periodo}</b> · {info}<br>'
+                f'<a href="{LINKS_EST[fonte]}" target="_blank" rel="noopener">{"" if fonte=="Conab" else "USDA "}{fonte}</a> · {ref}{aviso}</p>')
+        pressao = "—" if not sinais else sinais[0] if len(set(sinais)) == 1 else "Mista"
+        if len(set(anos)) > 1:
+            pressao = "—"
+            detalhes.append("<p>Safras diferentes. Sem sinal conjunto.</p>")
+        if len(sinais) == 1:
+            pressao += " · BR" if celulas[0] != "<span>—</span>" else " · global"
+        if nome == "Cacau":
+            detalhes.append(f'<p>Sem série comparável de estoque e moagem para seis safras. <a href="{LINKS_EST["ICCO"]}" target="_blank" rel="noopener">ICCO</a></p>')
+        cor = {"Alta": "alta", "Baixa": "baixa", "Neutra": "neutra"}.get(pressao.split(" ")[0], "")
+        linhas.append(f'<details><summary><strong>{nome}</strong>{"".join(celulas)}<b class="{cor}">{pressao}</b></summary>{"".join(detalhes)}</details>')
+    return """<details id="estoques">
+<summary>Pressão de mercado por estoques</summary>
+<p>Toque no ingrediente para ver o estoque final, o consumo e a fonte. As safras recentes incluem estimativas.</p>
+<div class="colunas"><span>Ingrediente</span><span>Brasil</span><span>Mundo</span><span>Pressão</span></div>
+""" + "".join(linhas) + """
+<p>Estoque final ÷ consumo interno, comparado à média das cinco safras anteriores de cada mercado. Mais de 15% abaixo indica pressão de alta. Mais de 15% acima indica baixa. Nos demais casos, neutra.</p>
+<p>Mista indica sinais diferentes. Traço indica série ausente, antiga ou incompatível. O sinal descreve a disponibilidade relativa, sem prever preços.</p>
+<p>Referências nacionais e globais podem usar calendários e bases diferentes, como arroz em casca e beneficiado. Os volumes nacionais não são somados ao total mundial. O total global do PSD pode ser agregado por país.</p>
+<p>Na base dos boletins, 2021/22 mundial usa as edições de abril de 2026 para grãos e óleos e de maio para açúcar. <a href="https://fas.usda.gov/psdonline" target="_blank" rel="noopener">Arquivo USDA</a></p>
+</details>"""
+
+
+def renderizar_estoques():
+    try:
+        return painel_estoques(atualizar_estoques())
+    except Exception as erro:
+        print(f"::warning::Estoques: usando boletins ({type(erro).__name__})")
+        return painel_estoques({})
+
+
 MODELO_PAGINA = """<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -996,6 +1207,28 @@ footer ul { padding-left: 18px; }
 #safras .fases span { background: var(--fundo); padding: 3px 8px; border-radius: 7px; font-size: 14px; }
 #safras .fases b { color: var(--zap); }
 @media (max-width: 390px) { #safras .escolhas { grid-template-columns: 1fr; } }
+#estoques { margin-top: 10px; border: 1px solid var(--linha); border-radius: 14px;
+  background: var(--papel); padding: 0 14px; font-size: 15px; }
+#estoques summary { cursor: pointer; padding: 11px 0; }
+#estoques > summary { font-weight: 700; }
+#estoques p { color: var(--apagado); font-size: 13px; line-height: 1.5; margin: 0 0 12px; }
+#estoques a { color: var(--foco); }
+#estoques details { border-top: 1px solid var(--linha); }
+#estoques details summary, #estoques .colunas { display: grid; align-items: center;
+  grid-template-columns: 1.35fr 1fr 1fr 1.28fr; gap: 4px; font-size: 14px; text-align: center; }
+#estoques strong, #estoques .colunas span:first-child { text-align: left; }
+#estoques details summary::-webkit-details-marker { display: none; }
+#estoques .colunas { color: var(--apagado); font-size: 13px; margin-bottom: 6px; }
+#estoques details:last-of-type { margin-bottom: 10px; }
+#estoques details[open] strong { color: var(--foco); }
+#estoques .alta, #estoques .baixa, #estoques .neutra { padding: 3px 2px; border-radius: 8px; }
+#estoques .alta { color: #922626; background: #ffe5e5; }
+#estoques .baixa { color: #155a32; background: #daf5df; }
+#estoques .neutra { color: #705005; background: #fff2be; }
+@media (max-width: 440px) {
+  #estoques { padding: 0 10px; }
+  #estoques details summary, #estoques .colunas { font-size: 13px; gap: 2px; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>
@@ -1040,7 +1273,7 @@ footer ul { padding-left: 18px; }
   </nav>
 </div>
 <p class="legenda miolo">Os números mostram quantas notícias chegaram nas últimas 24 horas.</p>
-<div class="miolo">__SAFRAS__</div>
+<div class="miolo">__SAFRAS____ESTOQUES__</div>
 <main class="miolo">
 __DIAS__
 <div class="vazio" id="vazio" hidden>
@@ -1262,6 +1495,7 @@ def montar_pagina(noticias, temas, status):
               .replace("__TOTAL24__", str(qtd24()))
               .replace("__CHIPS__", chips)
               .replace("__SAFRAS__", calendario_safras(0))
+              .replace("__ESTOQUES__", renderizar_estoques())
               .replace("__DIAS__", blocos)
               .replace("__STATUS__", linhas_status)
               .replace("__STATUS_IA__", status_ia_html()))
