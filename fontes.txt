@@ -19,3 +19,12 @@ Agrolink | https://www.agrolink.com.br/
 FoodNavigator LatAm | https://www.foodnavigator.com/Regions/Latin-America/
 Planeta Arroz | https://planetaarroz.com.br/
 NovaCana | https://www.novacana.com/
+
+IRGA | https://irga.rs.gov.br/
+ABIOVE | https://abiove.org.br/
+UNICA | https://unica.com.br/
+Embrapa | https://www.embrapa.br/
+ICCO | https://www.icco.org/
+MPOC | https://www.mpoc.org.my/
+Dairy Global | https://www.dairyglobal.net/
+USDA FAS | https://fas.usda.gov/data/
