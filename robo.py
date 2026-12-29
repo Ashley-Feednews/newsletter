@@ -757,32 +757,35 @@ FONTES_SAFRA = {
     "argw": ("USDA · trigo", "https://www.fas.usda.gov/sites/default/files/2024-11/production.pdf#page=4"),
     "ar": ("USDA · soja", "https://fas.usda.gov/data/gain-report/2026/07/Oilseeds%20and%20Products%20Update_Buenos%20Aires_Argentina_AR2026-0009.pdf#page=2"),
     "cocoa": ("ICCO", "https://www.icco.org/faq/"),
-    "india": ("MPCB", "https://www.mpcb.gov.in/sites/default/files/public_hearing/remark/2019-11/eia_reporttsl21112019.pdf#page=65"),
+    "india": ("CBSE", "https://cbseacademic.nic.in/web_material/Curriculum/Vocational/2018/Basic%20Agriculture%20X%20%28408%29.pdf#page=74"),
+    "dende": ("Embrapa", "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/376630/1/CPATUBP193.pdf#page=7"),
     "pal": ("MPOC", "https://www.mpoc.org.my/wp-content/uploads/2024/01/Malaysian-Palm-Oil-Fact-Sheets-2020.pdf#page=9"),
     "co": ("Embrapa", "https://www.embrapa.br/en/web/agencia-de-informacao-tecnologica/cultivos/coco/producao/sistema-de-cultivo/colheita"),
     "uru": ("Presidência do Uruguai", "https://archivo.presidencia.gub.uy/_web/noticias/2006/12/2006121921.htm"),
 }
 
-# Cultura, origem, fonte e fases (nome, mês inicial, mês final).
+# Cultura, origem, fonte e janelas de colheita (mês inicial, mês final).
 SAFRAS = [
-    ("Arroz", "Brasil · RS", "br", [("Plantio", 9, 12), ("Colheita", 2, 5)]),
-    ("Arroz", "Brasil · SC", "br", [("Plantio", 9, 11), ("Colheita", 1, 5)]),
-    ("Arroz", "Uruguai", "uru", [("Plantio", 9, 11), ("Colheita", 2, 4)]),
-    ("Cacau", "Brasil", "cocoa", [("Safra principal", 10, 3), ("Temporão", 6, 9)]),
-    ("Cacau", "Costa do Marfim", "cocoa", [("Safra principal", 10, 3), ("Intermediária", 5, 8)]),
-    ("Cacau", "Gana", "cocoa", [("Safra principal", 9, 3), ("Intermediária", 5, 8)]),
-    ("Cana-de-açúcar", "Brasil · Centro-Sul", "cana", [("Colheita", 4, 11)]),
-    ("Cana-de-açúcar", "Brasil · Norte e Nordeste", "cana", [("Colheita", 9, 4)]),
-    ("Cana-de-açúcar", "Índia", "india", [("Moagem", 10, 4)]),
-    ("Coco", "Brasil", "co", [("Verde aos 6–8 meses · seco aos 11–12 meses", None, None)]),
-    ("Palma", "Malásia", "pal", [("Produção", 1, 12)]),
-    ("Soja", "Brasil · PR", "br", [("Plantio", 9, 1), ("Colheita", 1, 5)]),
-    ("Soja", "Brasil · RS", "br", [("Plantio", 10, 1), ("Colheita", 2, 5)]),
-    ("Soja", "Argentina · 1ª safra", "ar", [("Plantio", 10, 12), ("Colheita", 4, 5)]),
-    ("Soja", "Argentina · 2ª safra", "ar", [("Plantio", 12, 1), ("Colheita", 5, 7)]),
-    ("Trigo", "Brasil · PR", "br", [("Plantio", 4, 7), ("Colheita", 8, 11)]),
-    ("Trigo", "Brasil · RS", "br", [("Plantio", 5, 7), ("Colheita", 10, 12)]),
-    ("Trigo", "Argentina", "argw", [("Plantio", 5, 7), ("Colheita", 11, 1)]),
+    ("Arroz", "Brasil · RS", "br", [(2, 5)]),
+    ("Arroz", "Brasil · SC", "br", [(1, 5)]),
+    ("Arroz", "Uruguai", "uru", [(2, 4)]),
+    ("Cacau", "Brasil", "cocoa", [(10, 3), (6, 9)]),
+    ("Cacau", "Costa do Marfim", "cocoa", [(10, 3), (5, 8)]),
+    ("Cacau", "Gana", "cocoa", [(9, 3), (5, 8)]),
+    ("Cana-de-açúcar", "Brasil · Centro-Sul", "cana", [(4, 11)]),
+    ("Cana-de-açúcar", "Brasil · Norte e Nordeste", "cana", [(9, 4)]),
+    ("Cana-de-açúcar", "Índia · subtropical", "india", [(10, 5)]),
+    ("Cana-de-açúcar", "Índia · tropical", "india", [(12, 5)]),
+    ("Coco", "Brasil", "co", [(1, 12)]),
+    ("Palma", "Brasil", "dende", [(1, 12)]),
+    ("Palma", "Malásia", "pal", [(1, 12)]),
+    ("Soja", "Brasil · PR", "br", [(1, 5)]),
+    ("Soja", "Brasil · RS", "br", [(2, 5)]),
+    ("Soja", "Argentina · 1ª safra", "ar", [(4, 5)]),
+    ("Soja", "Argentina · 2ª safra", "ar", [(5, 7)]),
+    ("Trigo", "Brasil · PR", "br", [(8, 11)]),
+    ("Trigo", "Brasil · RS", "br", [(10, 12)]),
+    ("Trigo", "Argentina", "argw", [(11, 1)]),
 ]
 
 
@@ -793,17 +796,16 @@ def calendario_safras(mes):
                      for i, nome in enumerate(meses))
     culturas = "".join(f'<option>{html.escape(c)}</option>' for c in sorted({s[0] for s in SAFRAS}))
     linhas = []
-    for cultura, local, ref, fases in SAFRAS:
+    for cultura, local, ref, janelas in SAFRAS:
         fonte, url = FONTES_SAFRA[ref]
         partes = []
-        for fase, inicio, fim in fases:
-            if inicio is None:
-                partes.append(f'<span>{fase}</span>')
-                continue
+        for inicio, fim in janelas:
             ativos = [str(i) for i in range(1, 13) if (i - inicio) % 12 <= (fim - inicio) % 12]
             periodo = ("ano todo" if len(ativos) == 12 else
                        f"{meses[inicio][:3].lower()}–{meses[fim][:3].lower()}")
-            partes.append(f'<span data-meses="{" ".join(ativos)}">{fase} <b>{periodo}</b></span>')
+            partes.append(f'<span data-meses="{" ".join(ativos)}">Safra <b>{periodo}</b></span>')
+        if cultura == "Coco":
+            partes.append('<small>Verde aos 6–8 meses · seco aos 11–12 meses</small>')
         linhas.append(f'<li data-cultura="{cultura}"><div><strong>{cultura}</strong> · {local}'
                       f' <a href="{html.escape(url)}" target="_blank" rel="noopener">{fonte} ↗</a></div>'
                       f'<div class="fases">{"".join(partes)}</div></li>')
@@ -813,9 +815,9 @@ def calendario_safras(mes):
 <label>Mês<select id="mes-safra">{opcoes}</select></label>
 <label>Cultura<select id="cultura-safra"><option value="">Todas</option>{culturas}</select></label>
 </div>
-<p>Janelas típicas, sujeitas ao clima e à região. Para o coco, vale a idade do fruto.</p>
+<p>Safra é o período típico de colheita. Os meses podem variar com o clima e a região.</p>
 <ul>{"".join(linhas)}</ul>
-<p id="sem-safra" role="status" hidden>Sem fase indicada neste mês. Selecione “Ano inteiro” para ver os períodos.</p>
+<p id="sem-safra" role="status" hidden>Sem safra indicada neste mês. Selecione “Ano inteiro” para ver os períodos.</p>
 </details>"""
 
 
