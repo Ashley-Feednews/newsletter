@@ -758,8 +758,9 @@ FONTES_SAFRA = {
     "ar": ("USDA · soja", "https://fas.usda.gov/data/gain-report/2026/07/Oilseeds%20and%20Products%20Update_Buenos%20Aires_Argentina_AR2026-0009.pdf#page=2"),
     "cocoa": ("ICCO", "https://www.icco.org/faq/"),
     "india": ("CBSE", "https://cbseacademic.nic.in/web_material/Curriculum/Vocational/2018/Basic%20Agriculture%20X%20%28408%29.pdf#page=74"),
-    "dende": ("Embrapa", "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/376630/1/CPATUBP193.pdf#page=7"),
-    "pal": ("MPOC", "https://www.mpoc.org.my/wp-content/uploads/2024/01/Malaysian-Palm-Oil-Fact-Sheets-2020.pdf#page=9"),
+    "dende": ("Estudo de Moju", "https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1056005/1/Artigodenderevamazrevisadoautores9set2015.pdf#page=12"),
+    "pal": ("MARC", "https://www.marc.com.my/wp-content/uploads/2024/12/Palm-Oil-Producers-202412.pdf#page=3"),
+    "ce": ("SDA-CE", "https://www.sda.ce.gov.br/wp-content/uploads/sites/60/2018/10/ANEXO-05-RECOMENDACOES-TECNICAS.pdf#page=20"),
     "co": ("Embrapa", "https://www.embrapa.br/en/web/agencia-de-informacao-tecnologica/cultivos/coco/producao/sistema-de-cultivo/colheita"),
     "uru": ("Presidência do Uruguai", "https://archivo.presidencia.gub.uy/_web/noticias/2006/12/2006121921.htm"),
 }
@@ -776,9 +777,10 @@ SAFRAS = [
     ("Cana-de-açúcar", "Brasil · Norte e Nordeste", "cana", [(9, 4)]),
     ("Cana-de-açúcar", "Índia · subtropical", "india", [(10, 5)]),
     ("Cana-de-açúcar", "Índia · tropical", "india", [(12, 5)]),
-    ("Coco", "Brasil", "co", [(1, 12)]),
-    ("Palma", "Brasil", "dende", [(1, 12)]),
-    ("Palma", "Malásia", "pal", [(1, 12)]),
+    ("Coco", "Brasil · CE", "ce", [(1, 12)]),
+    ("Palma", "Brasil · Moju (PA)", "dende", [(8, 1)]),
+    ("Palma", "Malásia", "pal", [(7, 9)]),
+    ("Soja", "Brasil · MT", "br", [(1, 4)]),
     ("Soja", "Brasil · PR", "br", [(1, 5)]),
     ("Soja", "Brasil · RS", "br", [(2, 5)]),
     ("Soja", "Argentina · 1ª safra", "ar", [(4, 5)]),
@@ -799,13 +801,20 @@ def calendario_safras(mes):
     for cultura, local, ref, janelas in SAFRAS:
         fonte, url = FONTES_SAFRA[ref]
         partes = []
+        rotulo = "Pico de safra" if ref == "pal" else "Safra"
         for inicio, fim in janelas:
             ativos = [str(i) for i in range(1, 13) if (i - inicio) % 12 <= (fim - inicio) % 12]
             periodo = ("ano todo" if len(ativos) == 12 else
                        f"{meses[inicio][:3].lower()}–{meses[fim][:3].lower()}")
-            partes.append(f'<span data-meses="{" ".join(ativos)}">Safra <b>{periodo}</b></span>')
+            partes.append(f'<span data-meses="{" ".join(ativos)}">{rotulo} <b>{periodo}</b></span>')
         if cultura == "Coco":
-            partes.append('<small>Verde aos 6–8 meses · seco aos 11–12 meses</small>')
+            partes.append(f'<small>Verde aos 6–8 meses · seco aos 11–12 meses <a href="{FONTES_SAFRA["co"][1]}" target="_blank" rel="noopener">Embrapa ↗</a></small>')
+        if ref == "dende":
+            partes.append('<small>Maior volume de setembro a dezembro. Há colheita fora da safra.</small>')
+        if ref == "pal":
+            partes.append('<small>Há colheita também fora do pico.</small>')
+        if ref == "cocoa" and local == "Brasil":
+            partes.append('<small>Referência nacional. As janelas variam por estado.</small>')
         linhas.append(f'<li data-cultura="{cultura}"><div><strong>{cultura}</strong> · {local}'
                       f' <a href="{html.escape(url)}" target="_blank" rel="noopener">{fonte} ↗</a></div>'
                       f'<div class="fases">{"".join(partes)}</div></li>')
@@ -817,7 +826,7 @@ def calendario_safras(mes):
 </div>
 <p>Safra é o período típico de colheita. Os meses podem variar com o clima e a região.</p>
 <ul>{"".join(linhas)}</ul>
-<p id="sem-safra" role="status" hidden>Sem safra indicada neste mês. Selecione “Ano inteiro” para ver os períodos.</p>
+<p id="sem-safra" role="status" hidden>Sem janela indicada neste mês. Selecione “Ano inteiro” para ver os períodos.</p>
 </details>"""
 
 
@@ -1252,7 +1261,7 @@ def montar_pagina(noticias, temas, status):
               .replace("__ATUALIZADO__", atualizado)
               .replace("__TOTAL24__", str(qtd24()))
               .replace("__CHIPS__", chips)
-              .replace("__SAFRAS__", calendario_safras(agora_local.month))
+              .replace("__SAFRAS__", calendario_safras(0))
               .replace("__DIAS__", blocos)
               .replace("__STATUS__", linhas_status)
               .replace("__STATUS_IA__", status_ia_html()))
