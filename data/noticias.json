@@ -10611,5 +10611,20 @@
   "ia_tipo": "alerta",
   "ia_texto": "Vale acompanhar os desdobramentos diplomáticos e comerciais da EUDR, pois a norma pode impactar a cadeia de suprimentos e os custos logísticos de commodities reguladas, como o cacau, nas exportações para a Europa.",
   "versao_ia": 2
+ },
+ {
+  "id": "cfff8c27bc41592a",
+  "titulo": "EUA atacam Brasil em ofensiva contra lei antidesmatamento da UE, que entra em vigor na quarta",
+  "link": "https://agfeed.com.br/esg/eua-atacam-brasil-em-ofensiva-contra-lei-antidesmatamento-da-ue-que-comeca-a-valer-nesta-quarta",
+  "fonte": "AgFeed",
+  "data": "2026-12-29T20:25:14+00:00",
+  "trecho": "Na véspera da entrada em vigor da lei antidesmatamento da União Europeia (EUDR, na sigla em inglês), os Estados Unidos intensificaram os questionamentos às exigências ambientais sobre importações de commodities agrícolas, tendo como um dos alvos de suas críticas justamente o Brasil. Em nova manifestação repercutida nesta terça-feira, 29 de dezembro, a secretária de Agricultura […] O post EUA atacam Brasil em ofensiva contra lei antidesmatamento da UE, que entra em vigor na quarta apareceu primeiro em AgFeed .",
+  "tema": "Cacau",
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "Os Estados Unidos intensificaram os questionamentos às novas exigências ambientais da União Europeia sobre a importação de commodities agrícolas. A manifestação ocorreu na véspera da entrada em vigor da lei antidesmatamento europeia, tendo o Brasil como um dos principais alvos.",
+  "ia_tipo": "alerta",
+  "ia_texto": "A entrada em vigor das novas regras de rastreabilidade pode gerar impactos logísticos e custos adicionais para exportadores de commodities afetadas. Vale acompanhar a adaptação da cadeia produtiva e as potenciais mudanças nos fluxos comerciais para o mercado europeu.",
+  "versao_ia": 2
  }
 ]
