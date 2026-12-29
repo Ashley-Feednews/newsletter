@@ -74,13 +74,18 @@ def encurtar(texto, limite):
 def ler_json(caminho, padrao):
     try:
         return json.loads(caminho.read_text(encoding="utf-8"))
-    except (FileNotFoundError, json.JSONDecodeError):
+    except FileNotFoundError:
         return padrao
 
 
 def salvar_json(caminho, dados):
     caminho.parent.mkdir(parents=True, exist_ok=True)
-    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+    temporario = caminho.with_suffix(".json.tmp")
+    try:
+        temporario.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+        temporario.replace(caminho)
+    finally:
+        temporario.unlink(missing_ok=True)
 
 
 # ---------- leitura dos arquivos de configuração ----------
@@ -126,6 +131,8 @@ def baixar(url, timeout=25):
 
 
 def eh_feed_valido(url):
+    if comentario(url):
+        return False
     try:
         feed = feedparser.parse(baixar(url, timeout=10).content)
         return len(feed.entries) > 0
@@ -159,20 +166,111 @@ def descobrir_feed(site):
 
 
 def feed_google_noticias(site):
-    dominio = urlparse(site).netloc.replace("www.", "")
-    busca = quote_plus(f"site:{dominio} when:7d")
-    return f"https://news.google.com/rss/search?q={busca}&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+    u = urlparse(site)
+    dominio = u.netloc.removeprefix("www.")
+    alvo = dominio + u.path.rstrip("/")
+    idioma = ("en-US&gl=US&ceid=US:en" if dominio == "foodnavigator.com"
+              else "pt-BR&gl=BR&ceid=BR:pt-419")
+    return f"https://news.google.com/rss/search?q={quote_plus(f'site:{alvo} when:7d')}&hl={idioma}"
 
 
 # ---------- coleta ----------
-def coletar(fontes, cache_feeds):
+
+PLANETA = "https://planetaarroz.com.br/"
+RSS_PLANETA = PLANETA + "feed/"
+
+
+def comentario(url):
+    return bool(re.search(r"/comments(?:/|$)|#comment-|[?&]replytocom=", url, re.I))
+
+
+def excluir(link, titulo, fonte):
+    return comentario(link) or (
+        (fonte == "Planeta Arroz" or link.startswith(PLANETA))
+        and normalizar(titulo).startswith("comentario sobre "))
+
+
+def visivel(n):
+    return (n.get("tema") and not excluir(n["link"], n["titulo"], n["fonte"])
+            and AGORA - timedelta(days=DIAS_NA_PAGINA) <= datetime.fromisoformat(n["data"]) <= AGORA)
+
+
+FONTE = "Notícias Agrícolas"
+
+def chave(url):
+    try:
+        u = urlparse(url or "")
+        if (u.scheme == "https" and u.netloc == "www.noticiasagricolas.com.br"
+                and u.path.startswith("/noticias/") and not comentario(url)):
+            return u.path
+    except (ValueError, TypeError):
+        pass
+    return None
+
+def suporte(titulo, texto):
+    if not isinstance(texto, str) or not titulo:
+        return ""
+    limpo = encurtar(limpar_html(texto), 600)
+    util = normalizar(limpo).replace(normalizar(titulo), "").strip()
+    palavras = re.findall(r"[a-z0-9]+", util)
+    if len(util) < 80 or len(set(palavras)) < 8:
+        return ""
+    # Rejeita duplicação que sozinha faz cruzar o limiar.
+    unico = re.sub(r"\b(.{10,}?)\b(?:[\s.,!;:-]+\1\b)+", r"\1", util)
+    if len(unico.strip()) < 80:
+        return ""
+    return limpo
+
+def selecionar(item, registros):
+    """Entrada RSS já datada por coletar. JSON pré-mapeado por URL, título e campos.
+    Devolve (trecho, origem). Não altera o item nem o histórico."""
+    titulo = item["titulo"]
+    atual = suporte(titulo, item.get("trecho"))
+    if atual:
+        return atual, "RSS"
+    caminho = chave(item.get("link"))
+    if not caminho or item.get("fonte") != FONTE or not item.get("data"):
+        return "", "manchete"
+    pares = [j for j in registros if isinstance(j, dict)
+             and chave(j.get("url")) == caminho
+             and isinstance(j.get("titulo"), str)
+             and normalizar(j["titulo"]) == normalizar(titulo)]
+    if len(pares) == 1:
+        for campo in ("lead", "materia"):
+            trecho = suporte(titulo, pares[0].get(campo))
+            if trecho:
+                return trecho, campo
+    return "", "manchete"
+
+
+def mapear_na(payload):
+    itens = payload.get("noticias") if isinstance(payload, dict) else None
+    if not isinstance(itens, list):
+        return []
+    return [{"url": j["link"], "titulo": limpar_html(j["assunto"]),
+             "lead": j.get("lead"), "materia": j.get("materia")}
+            for j in itens if isinstance(j, dict)
+            and isinstance(j.get("link"), str) and isinstance(j.get("assunto"), str)]
+
+
+def apoio(item):
+    return bool(suporte(item["titulo"], item.get("trecho")))
+
+
+def coletar(fontes, cache_feeds, payload_na=None):
+    # Sem requisição JSON adicional. Aceita resposta fornecida explicitamente.
+    registros = mapear_na(payload_na)
     materias, status = [], []
     for fonte in fontes:
         site = fonte["url"]
         guardado = cache_feeds.get(site) or ""
         metodo = "RSS do portal"
         feed_url = None
-        if guardado.startswith("SEM_RSS|"):
+        if site == PLANETA:
+            feed_url = RSS_PLANETA
+        elif urlparse(site).netloc in ("www.gov.br", "www.foodnavigator.com"):
+            feed_url, metodo = feed_google_noticias(site), "Google Notícias"
+        elif guardado.startswith("SEM_RSS|"):
             # portal sem RSS: só tenta descobrir de novo depois de 7 dias
             checado = datetime.fromisoformat(guardado.split("|", 1)[1])
             if AGORA - checado < timedelta(days=7):
@@ -188,21 +286,31 @@ def coletar(fontes, cache_feeds):
                 cache_feeds[site] = feed_url
 
         try:
-            feed = feedparser.parse(baixar(feed_url).content)
-            entradas = feed.entries[:40]
+            resposta = baixar(feed_url)
+            if site == PLANETA and resposta.url != RSS_PLANETA:
+                raise ValueError("URL inesperada do Planeta Arroz")
+            feed = feedparser.parse(resposta.content)
+            entradas = feed.entries[:100]
         except Exception as erro:
             entradas = []
             metodo += f" (erro: {type(erro).__name__})"
 
+        inicio = len(materias)
         for e in entradas:
             link = e.get("link", "").strip()
             titulo = limpar_html(e.get("title", ""))
-            if not link or not titulo:
+            if not link.startswith(("https://", "http://")) or not titulo or excluir(link, titulo, fonte["nome"]):
+                continue
+            if site == PLANETA and not link.startswith(PLANETA):
                 continue
             if metodo.startswith("Google"):
                 titulo = re.sub(r"\s+-\s+[^-]+$", "", titulo)  # tira " - Nome do site" do fim
             data = e.get("published_parsed") or e.get("updated_parsed")
-            data = datetime(*data[:6], tzinfo=timezone.utc) if data else AGORA
+            if not data:
+                continue
+            data = datetime(*data[:6], tzinfo=timezone.utc)
+            if not AGORA - timedelta(days=DIAS_NA_PAGINA) <= data <= AGORA:
+                continue
             materias.append({
                 "id": hashlib.sha1(link.encode()).hexdigest()[:16],
                 "titulo": titulo,
@@ -211,20 +319,37 @@ def coletar(fontes, cache_feeds):
                 "data": data.isoformat(),
                 "trecho": encurtar(limpar_html(e.get("summary", "")), 600),
             })
-        status.append({"fonte": fonte["nome"], "metodo": metodo, "materias": len(entradas)})
-        print(f"{fonte['nome']}: {len(entradas)} matérias via {metodo}")
+            item = materias[-1]
+            if item["fonte"] == FONTE and registros:
+                texto, origem = selecionar(item, registros)
+                if origem in ("lead", "materia"):
+                    item.update(trecho=texto, campo_na=origem)
+        aceitas = len(materias) - inicio
+        if not aceitas:
+            print(f"::warning::{fonte['nome']} sem entradas válidas")
+        if site == PLANETA and aceitas:
+            cache_feeds[site] = RSS_PLANETA
+        status.append({"fonte": fonte["nome"], "metodo": metodo, "materias": aceitas})
+        print(f"{fonte['nome']}: {aceitas}/{len(entradas)} aceitas via {metodo}")
     return materias, status
 
 
 # ---------- filtro por tema ----------
 def temas_por_palavra(materia, temas):
     texto = " " + normalizar(materia["titulo"] + " " + materia["trecho"]) + " "
+    if materia.get("fonte") == "FoodNavigator LatAm":
+        for termo, equivalente in {"wheat":"trigo", "rice":"arroz", "sugar":"acucar",
+                "cocoa":"cacau", "palm oil":"palma", "dairy":"leite", "coconut":"coco",
+                "ingredients":"ingredientes", "soybean oil":"oleo de soja"}.items():
+            if re.search(r"\b" + termo + r"\b", texto):
+                texto += equivalente + " "
+    genericas = {"argentina","moagem","amendoa","resultado","tecnologia","lanca"}
     pontos = {}
     for tema in temas:
-        n = sum(1 for palavra in tema["palavras"]
-                if re.search(r"(?<![a-z0-9])" + re.escape(palavra) + r"(?![a-z0-9])", texto))
-        if n:
-            pontos[tema["nome"]] = n
+        termos = {p for p in tema["palavras"]
+                  if re.search(r"(?<![a-z0-9])" + re.escape(p) + r"(?![a-z0-9])", texto)}
+        if termos - genericas:
+            pontos[tema["nome"]] = len(termos)
     # o tema com mais palavras encontradas vem primeiro
     return sorted(pontos, key=lambda nome: -pontos[nome])
 
@@ -341,7 +466,8 @@ def aplicar_ia(pendentes, temas):
                 m["tema"] = nomes[tema]
             if resp.get("resumo"):
                 m["resumo"] = str(resp["resumo"]).strip()
-            m["relevancia"] = int(resp.get("relevancia") or 3)
+            nota = str(resp.get("relevancia"))
+            m["relevancia"] = int(nota) if nota in list("12345") else 3
             tipo = normalizar(str(resp.get("ia_tipo", "")))
             m["ia_tipo"] = tipo if tipo in ("insight", "alerta", "sugestao", "contexto") else "insight"
             m["ia_texto"] = str(resp.get("ia_texto") or "").strip()
@@ -734,18 +860,15 @@ __DIAS__
 
 
 def status_ia_html():
-    if STATUS_IA["erros"] and not STATUS_IA["ok"]:
-        return ('<p class="ia-status">A IA não respondeu na última atualização, então as notícias novas estão com o '
-                'resumo do portal e sem comentário. O robô tenta de novo na próxima rodada. '
-                f'Motivo informado pelo Google: {html.escape(STATUS_IA["erros"][-1])}</p>')
+    if STATUS_IA["erros"]:
+        return '<p class="ia-status">Análise incompleta nesta edição.</p>'
     if STATUS_IA["ok"]:
         return f'<p class="ia-status">IA funcionando (modelo {html.escape(STATUS_IA["ok"])}).</p>'
     return ""
 
 
 def montar_pagina(noticias, temas, status):
-    corte = AGORA - timedelta(days=DIAS_NA_PAGINA)
-    visiveis = [n for n in noticias if n.get("tema") and datetime.fromisoformat(n["data"]) >= corte]
+    visiveis = [n for n in noticias if visivel(n)]
     visiveis.sort(key=lambda n: n["data"], reverse=True)
 
     cores, reserva = {}, iter(CORES_RESERVA * 5)
@@ -761,12 +884,16 @@ def montar_pagina(noticias, temas, status):
         local = data.astimezone(FUSO)
         resumo = encurtar(n.get("resumo") or n["trecho"] or "", 420)
         etiquetas = '<span class="etiqueta nova">nova</span>'
-        if n.get("relevancia", 0) >= 4:
+        suficiente = apoio(n)
+        if suficiente and n.get("relevancia", 0) >= 4:
             etiquetas += '<span class="etiqueta importante">Importante</span>'
-        if not n.get("ia"):
+        if not suficiente:
+            resumo = ""
+            etiquetas += '<span class="etiqueta portal">só manchete</span>'
+        elif not n.get("ia"):
             etiquetas += '<span class="etiqueta portal">resumo do portal</span>'
         ia_html = ""
-        if n.get("ia_texto"):
+        if suficiente and n.get("ia_texto"):
             tipo = n.get("ia_tipo", "insight")
             ia_html = (f'<div class="ia{" alerta" if tipo == "alerta" else ""}"><span class="selo">IA</span>'
                        f'<div><strong>{ROTULOS_IA.get(tipo, "Insight de mercado")}.</strong> {html.escape(n["ia_texto"])}</div></div>')
@@ -813,7 +940,7 @@ def montar_pagina(noticias, temas, status):
         for s in status
     )
     agora_local = AGORA.astimezone(FUSO)
-    atualizado = f"hoje às {agora_local:%H:%M}"
+    atualizado = f"{agora_local:%d/%m/%Y às %H:%M}"
 
     pagina = (MODELO_PAGINA
               .replace("__MASCOTE__", MASCOTE_SVG)
@@ -868,7 +995,7 @@ self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARQUIVOS)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("mimosa-") && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
@@ -876,6 +1003,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
   e.respondWith(
     fetch(req).then((resp) => {
+      if (!resp.ok) return resp;
       const copia = resp.clone();
       caches.open(CACHE).then((c) => c.put(req, copia));
       return resp;
@@ -887,17 +1015,36 @@ self.addEventListener("fetch", (e) => {
 
 # ---------- rodada completa ----------
 def main():
+    print("Início em Brasília:", AGORA.astimezone(FUSO).isoformat())
     fontes, temas = ler_fontes(), ler_temas()
     historico = ler_json(ARQ_NOTICIAS, [])
     cache_feeds = ler_json(ARQ_FEEDS, {})
-    conhecidos = {n["id"] for n in historico}
-    titulos = {normalizar(n["titulo"]) for n in historico}
+    if not isinstance(historico, list) or not historico or not isinstance(cache_feeds, dict):
+        raise ValueError("Histórico ausente, vazio ou dados inválidos")
+    conhecidos = {n["id"]: n for n in historico}
+    titulos = {normalizar(n["titulo"]) for n in historico
+               if not excluir(n["link"], n["titulo"], n["fonte"])}
 
     novas, status = coletar(fontes, cache_feeds)
+    if not novas:
+        raise RuntimeError("Coleta vazia")
     adicionadas = 0
     for m in novas:
+        if excluir(m["link"], m["titulo"], m["fonte"]):
+            continue
         chave_titulo = normalizar(m["titulo"])
-        if m["id"] in conhecidos or chave_titulo in titulos:
+        anterior = conhecidos.get(m["id"])
+        if anterior is not None:
+            if (anterior.get("tema") and anterior["fonte"] == m["fonte"] == FONTE
+                    and anterior["link"] == m["link"]
+                    and normalizar(anterior["titulo"]) == chave_titulo
+                    and not apoio(anterior) and apoio(m)):
+                anterior.update(historico_anterior=anterior.copy(),
+                                trecho=m["trecho"], resumo="", ia=False,
+                                ia_texto="", relevancia=0, versao_ia=None,
+                                campo_na=m.get("campo_na", "RSS"))
+            continue
+        if chave_titulo in titulos:
             continue
         achados = temas_por_palavra(m, temas)
         if not achados:
@@ -905,22 +1052,29 @@ def main():
         m["tema"], m["ia"], m["relevancia"] = achados[0], False, 0
         m["resumo"] = m["trecho"]
         historico.append(m)
-        conhecidos.add(m["id"])
+        conhecidos[m["id"]] = m
         titulos.add(chave_titulo)
         adicionadas += 1
     print(f"{adicionadas} matérias novas dentro dos temas.")
 
+    if not any(map(visivel, historico)):
+        raise RuntimeError("Edição vazia antes da análise")
     # manda ao Gemini as matérias que ainda não têm resumo da IA (mais recentes primeiro)
     pendentes = sorted((n for n in historico
-                        if n.get("tema") and (n.get("versao_ia") != VERSAO_IA or not n.get("ia_texto"))),
+                        if visivel(n) and apoio(n)
+                        and (n.get("versao_ia") != VERSAO_IA or not n.get("ia_texto"))),
                        key=lambda n: n["data"], reverse=True)
     aplicar_ia(pendentes, temas)
+    if not any(map(visivel, historico)):
+        raise RuntimeError("Edição vazia após análise")
+    if any(n.get("tema") and not n.get("ia_texto") for n in pendentes):
+        STATUS_IA["erros"].append("lotes incompletos")
 
     limite = AGORA - timedelta(days=DIAS_NO_HISTORICO)
     historico = [n for n in historico if datetime.fromisoformat(n["data"]) >= limite]
-    salvar_json(ARQ_NOTICIAS, historico)
-    salvar_json(ARQ_FEEDS, cache_feeds)
     montar_pagina(historico, temas, status)
+    salvar_json(ARQ_FEEDS, cache_feeds)
+    salvar_json(ARQ_NOTICIAS, historico)
     print("Página pronta em site/index.html")
 
 
