@@ -10626,5 +10626,21 @@
   "ia_tipo": "alerta",
   "ia_texto": "A entrada em vigor das novas regras de rastreabilidade pode gerar impactos logísticos e custos adicionais para exportadores de commodities afetadas. Vale acompanhar a adaptação da cadeia produtiva e as potenciais mudanças nos fluxos comerciais para o mercado europeu.",
   "versao_ia": 2
+ },
+ {
+  "id": "b428652325604886",
+  "titulo": "Soja acompanha fortes altas do milho e do trigo e encerra terça-feira em alta em Chicago",
+  "link": "https://www.noticiasagricolas.com.br/noticias/soja/433677-soja-acompanha-fortes-altas-do-milho-e-do-trigo-e-encerra-terca-feira-em-alta-em-chicago.html?utm_source=parceiros&utm_medium=rss",
+  "fonte": "Notícias Agrícolas",
+  "data": "2026-12-29T20:25:59+00:00",
+  "trecho": "Notícias Agrícolas",
+  "tema": "Óleos e gorduras",
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "",
+  "ia_tipo": "insight",
+  "ia_texto": "A alta nas cotações internacionais de Chicago pode pressionar os custos do óleo de soja e da lecitina no mercado interno. Vale acompanhar a paridade de exportação e o impacto nos contratos futuros com os clientes da indústria de alimentos.",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  }
 ]
