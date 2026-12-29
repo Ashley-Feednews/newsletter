@@ -697,56 +697,7 @@ def nome_do_dia(data_local):
     return f"{dias[data_local.weekday()].capitalize()}, {data_local:%d/%m}"
 
 
-MASCOTE_SVG = """<svg class="vaca" viewBox="0 0 240 250" aria-hidden="true">
-<defs><clipPath id="vc-cab"><ellipse cx="120" cy="112" rx="72" ry="62"/></clipPath>
-<clipPath id="vc-corpo"><path d="M38 250 C38 196 70 172 120 172 C170 172 202 196 202 250 Z"/></clipPath></defs>
-<g stroke="#3B2A20" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M38 250 C38 196 70 172 120 172 C170 172 202 196 202 250 Z" fill="#FFFFFF"/>
-  <g clip-path="url(#vc-corpo)" stroke="none"><path d="M160 178 C186 190 200 214 204 250 L156 250 C146 228 146 200 160 178Z" fill="#3B2A20"/><path d="M40 222 C58 212 74 222 70 250 L36 250Z" fill="#3B2A20"/></g>
-  <path d="M38 250 C38 196 70 172 120 172 C170 172 202 196 202 250" fill="none"/>
-  <path d="M84 176 Q120 194 156 176" fill="none" stroke="#C8473D" stroke-width="8"/>
-  <path d="M110 188 h20 l3 14 a13 13 0 0 1 -26 0 z" fill="#F2B632"/>
-  <ellipse cx="44" cy="96" rx="30" ry="14" transform="rotate(-18 44 96)" fill="#FFFFFF"/>
-  <ellipse cx="47" cy="97" rx="17" ry="7" transform="rotate(-18 47 97)" fill="#F7A9B9" stroke="none"/>
-  <ellipse cx="196" cy="96" rx="30" ry="14" transform="rotate(18 196 96)" fill="#FFFFFF"/>
-  <ellipse cx="193" cy="97" rx="17" ry="7" transform="rotate(18 193 97)" fill="#F7A9B9" stroke="none"/>
-  <path d="M66 82 C50 78 40 66 40 52 C54 58 64 64 78 70" fill="#FFF1CF"/>
-  <path d="M174 82 C190 78 200 66 200 52 C186 58 176 64 162 70" fill="#FFF1CF"/>
-  <ellipse cx="120" cy="112" rx="72" ry="62" fill="#FFFFFF"/>
-  <g clip-path="url(#vc-cab)" stroke="none">
-    <path d="M44 84 C66 66 92 76 88 102 C84 124 58 126 44 114Z" fill="#3B2A20"/>
-    <path d="M152 58 C174 60 194 74 196 98 C178 100 160 86 152 58Z" fill="#3B2A20"/>
-  </g>
-  <ellipse cx="120" cy="112" rx="72" ry="62" fill="none"/>
-  <ellipse cx="92" cy="106" rx="13" ry="17" fill="#2B1D16" stroke="none"/>
-  <ellipse cx="148" cy="106" rx="13" ry="17" fill="#2B1D16" stroke="none"/>
-  <circle cx="97" cy="99" r="5.5" fill="#FFFFFF" stroke="none"/>
-  <circle cx="153" cy="99" r="5.5" fill="#FFFFFF" stroke="none"/>
-  <circle cx="88" cy="113" r="2.5" fill="#FFFFFF" stroke="none"/>
-  <circle cx="144" cy="113" r="2.5" fill="#FFFFFF" stroke="none"/>
-  <path d="M78 86 q12 -7 24 -2" fill="none" stroke-width="3"/>
-  <path d="M138 84 q12 -5 24 2" fill="none" stroke-width="3"/>
-  <ellipse cx="70" cy="132" rx="10" ry="6" fill="#F49AB0" opacity="0.75" stroke="none"/>
-  <ellipse cx="170" cy="132" rx="10" ry="6" fill="#F49AB0" opacity="0.75" stroke="none"/>
-  <ellipse cx="120" cy="148" rx="44" ry="25" fill="#F8C3CD"/>
-  <ellipse cx="104" cy="145" rx="5" ry="7" fill="#3B2A20" stroke="none"/>
-  <ellipse cx="136" cy="145" rx="5" ry="7" fill="#3B2A20" stroke="none"/>
-  <path d="M110 160 Q120 168 130 160" fill="none"/>
-  <ellipse cx="120" cy="58" rx="66" ry="13" fill="#F2C76B"/>
-  <path d="M84 56 C82 24 158 24 156 56 Z" fill="#F6D58A"/>
-  <path d="M85 47 C100 43 140 43 155 47 L156 55 C140 51 100 51 84 55Z" fill="#C8473D" stroke="none"/>
-  <path d="M84 56 C82 24 158 24 156 56" fill="none"/>
-  <g class="placa">
-  <g transform="rotate(-5 120 230)">
-    <rect x="66" y="210" width="108" height="58" rx="3" fill="#FFFDF7"/>
-    <text x="120" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#3B2A20" stroke="none">RADAR</text>
-    <path d="M78 238 h36 M78 246 h36 M126 238 h36 M126 246 h36" fill="none" stroke="#B9AFA6" stroke-width="3"/>
-  </g>
-  <ellipse cx="66" cy="232" rx="13" ry="11" fill="#6B5A50"/>
-  <ellipse cx="174" cy="226" rx="13" ry="11" fill="#6B5A50"/>
-  </g>
-</g>
-</svg>"""
+MASCOTE_SVG = (BASE / "mascote.html").read_text(encoding="utf-8")
 
 ROTULOS_IA = {"insight": "Insight de mercado", "alerta": "Atenção", "sugestao": "Sugestão", "contexto": "Para entender"}
 
@@ -1123,15 +1074,13 @@ a { color: inherit; }
   background: rgba(255, 255, 255, .75); border-radius: 999px; padding: 3px 12px; }
 .cena-texto .assinatura { margin: 6px 0 0; font-size: 17px; font-weight: 700; color: #2B5A3F; max-width: none; }
 .cena-texto .subtitulo { color: #2E4A43; margin-top: 8px; }
-.vaca .placa { transform-box: fill-box; transform-origin: 50% 100%; animation: balanca 2.8s ease-in-out infinite alternate; }
-@keyframes balanca { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
 /* vento leve: nuvens e sol se movem devagar para os lados */
 .nuvem-1 { animation: vento 11s ease-in-out infinite alternate; }
 .nuvem-2 { animation: vento 14s ease-in-out -5s infinite alternate-reverse; }
 @keyframes vento { from { transform: translateX(-28px); } to { transform: translateX(28px); } }
 .cena .sol { animation: sol-vento 9s ease-in-out infinite alternate; }
 @keyframes sol-vento { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
-@media (prefers-reduced-motion: reduce) { .vaca .placa, .nuvem, .cena .sol { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nuvem, .cena .sol { animation: none; } }
 @media (max-width: 600px) {
   .cena .sol { top: auto; right: auto; left: 40px; bottom: 58px; width: 58px; height: 58px; }
   .cena-texto { padding-bottom: 150px; }
