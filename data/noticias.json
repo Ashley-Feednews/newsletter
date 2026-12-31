@@ -1,35 +1,5 @@
 [
  {
-  "id": "2df7f75423afe655",
-  "titulo": "Garoto lança picolé inspirado no chocolate Talento Avelã",
-  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPRXJRRzRrV3F0U09xLW00WmpRamMyMGFXTmpWanFGYzIyeV9vR29QdnJEWUl6WXJ1Qkh5R0VOWmxsUzhIcUtlQlNKcHNJbkZ0R0c3Xy04dDRTY0xTNHBuNUxFQTdjeFdaYWExNGZSczB1T3k0VEhRZFBIN0xxUm0yYWMzQkV6cTB6MnlrbW1vUmhIV3Q1NXpibGMwQ25ULVJsX0EwTk1PVHV1dElfRnhvanN2NlpjUl9MSWFPclNMbFJxaXNE?oc=5",
-  "fonte": "MilkPoint",
-  "data": "2026-11-30T21:54:03+00:00",
-  "trecho": "Garoto lança picolé inspirado no chocolate Talento Avelã MilkPoint",
-  "tema": "Notícias do setor",
-  "ia": true,
-  "relevancia": 3,
-  "resumo": "A marca Garoto expandiu seu portfólio com o lançamento de um picolé baseado no chocolate Talento Avelã. O produto chega ao mercado para ampliar as opções inspiradas em confectionery tradicionais.",
-  "ia_tipo": "insight",
-  "ia_texto": "Lançamentos com sabores de marcas conhecidas podem sinalizar tendências de consumo voltadas à indulgência. Vale acompanhar a recepção do público para identificar oportunidades de fornecimento de aromatizantes e coberturas.",
-  "versao_ia": 2
- },
- {
-  "id": "18e4b31b43ebfb45",
-  "titulo": "Café paulista conquista mercados com qualidade e inovação",
-  "link": "https://www.agrolink.com.br/noticias/cafe-fortalece-a-economia-paulista-e-conquista-novos-mercados-com-qualidade-e-inovacao_521717.html",
-  "fonte": "Agrolink",
-  "data": "2026-11-30T21:51:00+00:00",
-  "trecho": "Com tradição de três séculos, a cafeicultura paulista investe em pesquisa, tecnologia e cafés especiais para ampliar mercados e fortalecer a economia do estado",
-  "tema": null,
-  "ia": true,
-  "relevancia": 1,
-  "resumo": "A cafeicultura paulista está investindo em novas pesquisas, tecnologias e produção de cafés especiais. O objetivo é conquistar novos mercados e fortalecer a economia do estado.",
-  "ia_tipo": "contexto",
-  "ia_texto": "O tema aborda o mercado de café, que não está no escopo principal de ingredientes monitorados. Serve apenas como contexto geral sobre o agronegócio paulista.",
-  "versao_ia": 2
- },
- {
   "id": "eee5cc6bb993c30b",
   "titulo": "Vaca produz quase 52 kg de leite e vence torneio em distrito de Três Lagoas/MS",
   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPRlJ5UW1Qang3TzdTOE9HTFV3bVFxYXpDSXdDeHRCSHlpOXJnd2gyU0J1elRRYnUzN0tUdFFPVmEtNUFyMWExcE9oS1lGZElOZTVTREZfU3gtU1ZCdVB3cGRRRnFna3Bsb0E0SjFJX2Ixangya2FQZFJZTTNoQzQ5bXUxa0xnY29zWDVkMDNhanRRbkk5V1ZTbWhPclNXMEVvdE1ibUVUN0tvWXVOWmdVMGlTeGYxbEtLNWoxM3hKZGl0TEFGaWI3NkpSRmNXc3FwczNycnRxYml6azJuckE?oc=5",
@@ -192,21 +162,6 @@
   "resumo": "Uma consultoria projeta um crescimento significativo na produção de açúcar do Centro-Sul para a safra futura. A expectativa indica maior disponibilidade do produto no mercado.",
   "ia_tipo": "insight",
   "ia_texto": "Projeções de alta na safra podem sinalizar alívio futuro nos preços, sendo útil para negociar contratos de médio prazo com compradores industriais.",
-  "versao_ia": 2
- },
- {
-  "id": "515c5ab749c96c1d",
-  "titulo": "Trigo recua com expectativas de alternativa de transporte para grãos do Mar Negro",
-  "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOeDhHMGFPMV9wamVCNnkyMl85X0JFVS1JMW9EQlFXei1ScW5FTU5rekpqS2FjSlNRU2ZENDZRRjUtbU44VjFGTGpOOG9KeWF2djE4aWhKMEFiYUJNbDN0Z3JfR2xGZ2ZBRkdWRm00Q3FqZUI2clllYkR4SFczQW9WLWduYUZPT0hsbHFRd1NkeXBnX0txaHYxWm5NVEVyMEpiY3h5WklTa2Y4VTlGVHZmYl9RQTlHU2Z3bDl0RkhjaVFpVThVRHJDdElqZXZVaUhxUHpjN2JIZkwyLWJKUUHSAeMBQVVfeXFMTlNOYklfQ3BvRHA0c2tUUkdzSHRXLVBhNDlOa01oNHZNdjJoUXhwS193eWx6ZHctQ3lnTHJmUmM0UE1PQVFzTFpLRzBiZTBsVEU3SVpUN3FQTnUxemk1ZGp1U0FoakFKS0lpd1BMU3J3N21oQUVMdkJLcnhYazY3ejBnMk4wZWpNMUpCeFZENzRMTm9FQ1Z2WnVPSV81RDYyaFlCSldqSGMzbEI2Sk5aMkxpZUdYR2ZxQ2JGcmJTdTJxUTFUNFRXM1A0dmplaDZQWEo3QkpXY2I5TmJCNU5tVHRtZGc?oc=5",
-  "fonte": "Notícias Agrícolas",
-  "data": "2026-11-30T21:51:47+00:00",
-  "trecho": "Trigo recua com expectativas de alternativa de transporte para grãos do Mar Negro Notícias Agrícolas",
-  "tema": "Trigo e farinhas",
-  "ia": true,
-  "relevancia": 3,
-  "resumo": "Os preços do trigo recuaram no mercado internacional com a perspectiva de novas rotas de transporte para grãos da região do Mar Negro. A expectativa de escoamento aliviou as cotações.",
-  "ia_tipo": "insight",
-  "ia_texto": "A melhora na logística de exportação global pode refletir em custos mais competitivos para o trigo importado usado pelas indústrias brasileiras.",
   "versao_ia": 2
  },
  {
@@ -10506,5 +10461,21 @@
   "ia": false,
   "relevancia": 0,
   "resumo": "Events for December 2026 Malaysian Palm Oil Council (MPOC)"
+ },
+ {
+  "id": "6c6b50dba32cd5cf",
+  "titulo": "Cacau atinge mínima em quase duas semanas com perspectiva de aumento da oferta",
+  "link": "https://www.noticiasagricolas.com.br/noticias/hortifruti/433741-cacau-atinge-minima-em-quase-duas-semanas-com-perspectiva-de-aumento-da-oferta.html?utm_source=parceiros&utm_medium=rss",
+  "fonte": "Notícias Agrícolas",
+  "data": "2026-12-30T21:32:42+00:00",
+  "trecho": "Reuters",
+  "tema": "Cacau",
+  "ia": true,
+  "relevancia": 4,
+  "resumo": "",
+  "ia_tipo": "alerta",
+  "ia_texto": "A queda nos preços do cacau pode indicar um alívio temporário na pressão de custos para as indústrias de chocolate, mas vale acompanhar a volatilidade climática nas regiões produtoras.",
+  "titulo_avaliado": true,
+  "versao_ia": 2
  }
 ]
